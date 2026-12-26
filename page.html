@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steal this agent</title>
+<meta name="description" content="@@COUNT@@ parts from real AI agents, by Karpathy, Garry Tan, Claire Vo, Grok Bot and more. Each one is a file you can paste into Claude Code or Codex.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What’s wrong with your agent?">
+<meta property="og:description" content="@@COUNT@@ parts taken from real AI agents. Pick your problem, paste the fix.">
+<meta property="og:url" content="@@URL@@">
+<meta property="og:image" content="@@URL@@/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@@@X@@">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 96'%3E%3Crect x='8' y='14' width='104' height='72' rx='14' fill='%233563f0' stroke='%2317203a' stroke-width='6'/%3E%3Crect x='20' y='32' width='80' height='30' rx='8' fill='%23ffc91f' stroke='%2317203a' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+/* Layout: a model kit. Parts still on their plastic frames on the left, the cutting mat where the robot goes together on the right.
+   Plastic color = body part = the problem it fixes. Single light theme by choice. */
+:root{
+  --ground:#e8ecf2;--sheet:#fff;--ink:#17203a;--soft:#4b5670;--rule:#cbd3df;--mat:#0f6b57;--mat2:#0b5646;
+  --head:#3563f0;--eyes:#ffc91f;--body:#ee3e38;--arms:#fff;--legs:#98a4b8;
+  --display:"Dela Gothic One","Arial Black",sans-serif;--text:"Zen Kaku Gothic New","Helvetica Neue",sans-serif;--code:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:500 16px/1.5 var(--text)}
+h1,h2,h3,p,ul{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--head);outline-offset:2px}
+.app{background:var(--ground);max-width:1520px;margin:0 auto;padding:28px;display:grid;grid-template:"intro bench" auto "lib bench" 1fr/minmax(0,1fr) 388px;gap:28px 36px}
+.intro{grid-area:intro}
+.name{font-weight:700;margin-bottom:20px}
+h1{font:400 clamp(32px,4.1vw,54px)/1.08 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.lede{color:var(--soft);font-size:17px;max-width:62ch;margin-top:16px}
+
+.bench{grid-area:bench}
+.mat{position:sticky;top:20px;color:#fff;border-radius:16px;padding:20px;background-color:var(--mat);
+  background-image:linear-gradient(#ffffff1f 1px,transparent 1px),linear-gradient(90deg,#ffffff1f 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+.bot{display:block;width:100%;max-width:290px;margin:0 auto 10px}
+.slots{list-style:none;padding:0;background:var(--mat2);border-radius:10px}
+.slots li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 12px;line-height:1.25;font-size:15px}
+.slots li+li{border-top:1px solid #ffffff24}
+.slots b{display:block;font-weight:700}
+.slots span span{color:#cfe6df}
+.dot{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--ink);flex:none}
+.x{border:0;background:none;text-decoration:underline;text-underline-offset:3px;padding:6px 0;font-size:14px}
+.mat .x{color:#fff}.mat :focus-visible{outline-color:#fff}
+.use{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 10px}
+.seg{display:flex;background:var(--mat2);border-radius:9px;padding:3px}
+.seg button{border:0;border-radius:7px;background:none;color:#fff;padding:6px 12px;font-size:15px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:700}
+.go{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.btn{border:0;border-radius:9px;background:var(--ink);color:#fff;font-weight:700;padding:11px 16px}
+.btn:hover{background:#2a3763}
+.mat .btn{background:var(--eyes);color:var(--ink)}
+.mat .btn:hover{background:#ffd95c}
+.mat .btn.alt{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+.mat .btn.alt:hover{background:var(--mat2)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.alt{background:none;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
+.btn.alt:hover{background:var(--ground)}
+.msg{font-size:14.5px;min-height:1.5em}
+.mat .msg{margin-top:8px}
+
+.lib{grid-area:lib;min-width:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{display:flex;align-items:center;gap:8px;border:0;border-radius:9px;background:var(--sheet);padding:9px 13px;text-align:left;line-height:1.25}
+.tab i{font-style:normal;color:var(--soft)}
+.tab:hover{background:#f6f8fb}
+.tab[aria-pressed=true]{background:var(--ink);color:#fff}.tab[aria-pressed=true] i{color:#c5cde0}
+.find{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 24px}
+input,select{background:var(--sheet);border:1.5px solid transparent;border-radius:9px;padding:10px 12px;min-width:0}
+input::placeholder{color:#626d86}
+.find input{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(222px,1fr));gap:30px 22px;grid-auto-flow:dense}
+.item{min-width:0;display:flex;flex-direction:column}
+.open{display:block;border:0;background:none;padding:0;text-align:left;border-radius:14px}
+.sprue{display:block;width:100%;height:auto}
+.who{display:block;font-weight:700;font-size:17px;line-height:1.25;margin-top:10px}
+.what{display:block;line-height:1.35;margin-top:3px;color:var(--soft)}
+.open:hover .who,.item.on .who{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.row{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.take{border:0;border-radius:8px;background:var(--ink);color:#fff;font-weight:700;font-size:14.5px;padding:8px 12px;white-space:nowrap}
+.take:hover{background:#2a3763}
+.take[aria-pressed=true]{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.none{grid-column:1/-1;padding:20px 0;color:var(--soft)}
+
+.file{grid-column:1/-1;min-width:0;background:var(--sheet);border-radius:16px;padding:24px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px 30px}
+.file h2{font:400 25px/1.16 var(--display);text-wrap:balance;margin:4px 0 16px}
+.file h3{font-size:16px;font-weight:700;margin:14px 0 3px}
+.file ul{padding-left:19px}.file li{margin:3px 0}
+.src{color:var(--soft);overflow-wrap:anywhere}.src a{color:var(--ink)}
+.src code{font:13px/1.5 var(--code)}
+.code{border-radius:10px;overflow:hidden;background:var(--ink);color:#e6ebf7}
+.code header{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 8px 8px 10px;background:#232e52}
+.code header button{border:0;border-radius:7px;background:none;color:#c5cde0;padding:6px 10px;font-size:14.5px}
+.code header button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:700}
+.code header .cp{margin-left:auto;background:#fff;color:var(--ink);font-weight:700}
+.code pre{margin:0;padding:14px 16px;max-height:430px;overflow:auto;font:13px/1.6 var(--code);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+.code :focus-visible{outline-color:var(--eyes);outline-offset:-3px}
+.path{font:13px/1.5 var(--code);color:var(--soft);margin:8px 0 0;overflow-wrap:anywhere}
+.try{background:var(--ground);border-radius:10px;padding:14px 16px;margin-top:16px}
+.try h3{margin-top:0}.try .x{padding-bottom:0;margin-right:16px;text-align:left}
+.try p+p{margin-top:8px;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:16px}
+
+.more{margin-top:44px;padding-top:24px;border-top:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:28px 36px}
+.more h2{font:400 21px/1.2 var(--display);margin-bottom:6px}
+.more p,.more dd{color:var(--soft);max-width:56ch}
+.more dl{margin:0}.more dt{font-weight:700;margin-top:8px}.more dd{margin:0}
+form{display:flex;gap:8px;margin:14px 0 8px}form input{flex:1}
+.fine a{color:var(--ink)}
+/* The gate: paste a post link, follow, open. Until then the kit shows through but cannot be used. */
+.gate{display:none;background:var(--sheet);border-radius:16px;margin-bottom:30px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.step{padding:22px 24px}.step+.step{border-left:1.5px dashed var(--legs)}
+.step h2{font:400 21px/1.2 var(--display);margin-bottom:6px}
+.step p{color:var(--soft)}.step .msg{color:var(--ink);margin:0}.step a:not(.btn){color:var(--ink)}
+.step input{background:var(--ground)}
+.step .go{margin-top:14px}
+a.btn{text-decoration:none;display:inline-block}
+.step[inert]{opacity:.45}
+.locked .gate{display:grid}
+.locked :is(.tabs,.find,.more,.fine,.bar,.use,.mat .go,.mat .msg,.slots .x,.item .row){display:none}
+.locked .grid{max-height:430px;overflow:hidden;-webkit-mask:linear-gradient(#000 35%,transparent);mask:linear-gradient(#000 35%,transparent)}
+.fine{font-size:14px;margin-top:28px;color:var(--soft);max-width:90ch}
+.bar{display:none}
+@media(max-width:1180px){.file{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1020px){
+  .app{grid-template:"intro" "lib" "bench"/minmax(0,1fr);padding:22px;gap:24px}
+  .mat{position:static;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 22px;align-items:center}
+  .bot{margin:0 auto}
+  .bar{display:flex;justify-content:space-between;align-items:center;position:sticky;bottom:10px;margin-top:20px;background:var(--ink);color:#fff;border-radius:12px;padding:8px 8px 8px 16px}
+  .bar.off{visibility:hidden}
+  .bar .btn{background:var(--eyes);color:var(--ink)}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+}
+@media(max-width:600px){
+  .app{padding:18px 16px}
+  .mat{grid-template-columns:minmax(0,1fr)}.bot{max-width:240px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+  .take{width:100%}.find select{flex:1 1 150px}
+  .file{padding:18px}
+  .gate{grid-template-columns:minmax(0,1fr)}.step{padding:18px}.step+.step{border-left:0;border-top:1.5px dashed var(--legs)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .snap{animation:snap .26s cubic-bezier(.2,1.5,.4,1)}
+  @keyframes snap{from{transform:translateY(-16px)}}
+}
+</style>
+</head>
+<body>
+<div class="app locked" id="app">
+  <header class="intro">
+    <p class="name">Steal this agent</p>
+    <h1>What’s wrong with your agent?</h1>
+    <p class="lede">Pick the problem and take a part from someone who worked on it. We took apart real setups, from Karpathy to Grok Bot, and rebuilt each one as a file you paste into Claude Code or Codex.</p>
+  </header>
+  <section class="bench" id="bench" aria-label="Your agent">
+    <div class="mat">
+      <div id="bot"></div>
+      <div>
+        <ul class="slots" id="slots"></ul>
+        <div class="use"><span>I use</span><div class="seg" id="tool" role="group" aria-label="Your coding agent"><button type="button" data-tool="claude">Claude Code</button><button type="button" data-tool="codex">Codex</button></div></div>
+        <div class="go"><button class="btn" id="copyAll" type="button"></button><button class="btn alt" id="zipAll" type="button">Download .zip</button><button class="x" id="clear" type="button"></button></div>
+        <p class="msg" id="benchMsg" role="status"></p>
+      </div>
+    </div>
+  </section>
+  <main class="lib">
+    <section class="gate" id="gate" aria-label="Open the kit">
+      <div class="step">
+        <h2>1. Paste a post link</h2>
+        <p>Any post from <a href="https://x.com/@@X@@" target="_blank" rel="noopener">@@@X@@</a>. The one that brought you here works.</p>
+        <form id="gateForm"><input id="gateLink" aria-label="Link to a post from @@@X@@" placeholder="https://x.com/@@X@@/status/123" inputmode="url" autocomplete="off"><button class="btn" type="submit">Continue</button></form>
+        <p class="msg" id="gateMsg" role="status"></p>
+      </div>
+      <div class="step" id="step2" inert>
+        <h2>2. Follow @@@X@@</h2>
+        <p>Follow on X, then come back here and open the kit.</p>
+        <div class="go"><a class="btn" id="follow" href="https://x.com/intent/follow?screen_name=@@X@@" target="_blank" rel="noopener">Follow @@@X@@</a><button class="btn alt" id="unlock" type="button">I followed, open the kit</button></div>
+      </div>
+    </section>
+    <p class="msg" id="openMsg" role="status" hidden></p>
+    <div class="tabs" id="tabs" role="group" aria-label="Filter by problem"></div>
+    <div class="find">
+      <input id="q" type="search" aria-label="Search parts" placeholder="Search: email, tests, overnight">
+      <select id="kind" aria-label="People or bots"><option value="">People and bots</option><option value="person">Only people</option><option value="bot">Only bots</option></select>
+      <select id="proof" aria-label="How we know"><option value="">Any evidence</option><option value="file">From what they published</option><option value="words">From what they described</option><option value="capt">From captured prompts</option></select>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="more">
+      <section>
+        <h2>How we took them apart</h2>
+        <dl>
+          <dt>From what they published</dt><dd>We read the code or the exact instructions they put online. Links go to the exact version we read when there is one.</dd>
+          <dt>From what they described</dt><dd>There is no public file. We rebuilt it from their posts and interviews.</dd>
+          <dt>From captured prompts</dt><dd>Outsiders extracted the bot’s instructions. The company has not confirmed them.</dd>
+        </dl>
+        <p style="margin-top:12px">Every file here is our own version, in our own words. Each sheet says what we changed.</p>
+      </section>
+      <section>
+        <h2>Seen another one?</h2>
+        <p>Paste the X post where someone shows their agent. We open a post to @@@X@@ with that link, ready for you to send. If we can take it apart, it becomes a new part and the post gets the credit.</p>
+        <form id="sub"><input id="link" aria-label="X post link" placeholder="https://x.com/name/status/123" inputmode="url"><button class="btn" type="submit">Suggest it</button></form>
+        <p class="msg" id="subMsg" role="status"></p>
+      </section>
+    </div>
+    <p class="fine">Not affiliated with or endorsed by anyone listed. Read a file before you install it, like any code from the internet. Setups change, so check the date on each sheet. Last checked December 26, 2026. All the files are on <a href="@@REPO@@" target="_blank" rel="noopener">GitHub</a>.</p>
+    <div class="bar off" id="bar"><span id="barText"></span><button class="btn" id="toBench" type="button">See my agent</button></div>
+  </main>
+</div>
+<script>
+const D=@@DATA@@;
+// A small fake project, so every test can run without touching real work.
+const PRACTICE=@@PRACTICE@@;
+const SLOT={head:['Head','It forgets','#3563f0'],eyes:['Eyes','It says done too soon','#ffc91f'],body:['Body','I don’t trust it with access','#ee3e38'],arms:['Arms','I still do all the work','#ffffff'],legs:['Legs','It stops when I leave','#98a4b8']};
+const EV={file:'Rebuilt from what they published',words:'Rebuilt from what they described',capt:'Rebuilt from a captured prompt, not confirmed by the maker'};
+const KEYS=Object.keys(SLOT),KIT={};
+KEYS.forEach(s=>{KIT[s]=D.filter(d=>d.slot===s).map(d=>d.id);KIT[s].forEach((id,i)=>D.find(d=>d.id===id).no=s[0].toUpperCase()+(i+1))});
+const ORDER='jovovich andreessen tan karpathy grokbot eliason isenberg vo wilkinson openclaw claudecode finn muse armstrong levels karpathywiki codex berman cherny huntley lutke pocock guardian steinberger calacanis hermes cursor willison carson hashimoto manus osmani vincent dots klaassen perplexity'.split(' ');
+D.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
+
+// The plastic parts. Each is drawn in its own box so it fits both the frame and the robot.
+const I='#17203a',B='#3563f0',B2='#7f9dff',Y='#ffc91f',Rd='#ee3e38',R2='#ff8a80',W='#ffffff',G='#98a4b8',G2='#c3ccd9';
+const ln=`stroke="${I}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"`;
+const b=(x,y,w,h,f,q=5,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}" ${ln} ${o}/>`;
+const o=(x,y,R,f)=>`<circle cx="${x}" cy="${y}" r="${R}" fill="${f}" ${ln}/>`;
+const p=(d,f='none')=>`<path d="${d}" fill="${f}" ${ln}/>`;
+const i=(x,y,R)=>`<circle cx="${x}" cy="${y}" r="${R}" fill="${I}"/>`;
+const face=b(8,22,104,66,B,14)+b(16,38,88,30,I,8)+p('M44 79 H76');
+const joint=(x,y)=>o(x,y,12,G);
+const lock=(x,y)=>o(x,y,7,W)+p(`M${x} ${y+7} V${y+20}`);
+const clock=(x,y)=>o(x,y,19,W)+p(`M${x} ${y} V${y-12} M${x} ${y} L${x+9} ${y+5} M${x-15} ${y} H${x-13} M${x+13} ${y} H${x+15} M${x} ${y+13} V${y+15}`);
+const reel=(x,y)=>o(x,y,17,W)+o(x,y,4,B2)+i(x,y-10,2.6)+i(x-9,y+5,2.6)+i(x+9,y+5,2.6);
+const PART={
+eliason:b(40,-19,40,13,'none',4,'stroke-dasharray="5 5"')+b(29,-6,62,14,B2,4)+b(18,8,84,16,B,4)+face,
+karpathywiki:o(6,54,9,B2)+o(114,54,9,B2)+p('M22 24 C22 -14 98 -14 98 24 Z',B2)+p('M42 14 L60 3 L79 14 Z')+o(42,14,5,W)+o(60,3,5,W)+o(79,14,5,W)+face,
+jovovich:p('M37 -13 H83')+reel(37,4)+reel(83,4)+face,
+klaassen:b(28,-16,64,44,B2,6)+p('M45 4 L56 14 L76 -6')+face,
+claudecode:b(20,2,24,30,W,3)+b(48,-14,24,46,B2,3)+b(76,2,24,30,W,3)+p('M26 10 H38 M54 -6 H66 M54 2 H66 M82 10 H94')+face,
+hermes:p('M12 40 C-10 34 -16 10 -8 -8 C-2 2 6 6 14 8 L16 30 Z',W)+p('M108 40 C130 34 136 10 128 -8 C122 2 114 6 106 8 L104 30 Z',W)+p('M-9 8 C-2 16 6 18 14 19 M129 8 C122 16 114 18 106 19')+p('M22 24 C24 -6 96 -6 98 24 Z',B2)+face,
+lutke:p('M60 24 V12')+p('M74 4 L88 16')+o(62,-5,16,W)+p('M54 -8 A9 9 0 0 1 62 -14')+face,
+manus:b(24,-14,72,44,W,4)+b(46,-20,28,11,B2,4)+p('M33 1 L37 5 L44 -3 M52 2 H86 M33 13 L37 17 L44 9 M52 14 H76')+face,
+codex:b(3,9,20,12,Y,3)+b(23,6,18,18,Y,3)+b(41,4,18,22,Y,3)+o(70,15,14,Y)+o(70,15,6,W),
+cursor:b(6,3,76,26,Y,6)+b(14,-4,18,9,Y,3)+o(50,16,11,W)+o(50,16,5,I)+i(20,14,3),
+finn:b(8,1,30,28,Y,5)+b(50,1,30,28,Y,5)+p('M20 10 L24 7 V22 M60 10 C61 5 70 5 70 11 C70 15 61 18 60 22 H71'),
+osmani:p('M76 12 L92 4 M76 16 L93 20')+b(2,5,80,19,Y,6)+p('M18 15 Q24 20 30 15 M54 15 Q60 20 66 15'),
+andreessen:o(24,18,12,Y)+o(64,18,12,Y)+i(26,19,4.5)+i(62,19,4.5)+p('M8 -1 L36 8 M80 -1 L52 8'),
+isenberg:p('M12 27 A32 25 0 0 1 76 27 Z',Y)+p('M44 25 L60 11 M22 18 L25 20 M33 7 L35 11 M44 3 V7'),
+perplexity:o(14,16,10,Y)+o(41,15,12,Y)+o(71,14,14,Y)+i(14,16,3)+i(41,15,4)+i(71,14,5.5),
+pocock:o(24,15,14,Y)+o(64,15,14,Y)+[24,64].map(x=>p(`M${x-5} 11 C${x-5} 4 ${x+6} 4 ${x+6} 10 C${x+6} 14 ${x} 14 ${x} 18`)+i(x,23,2)).join(''),
+tan:b(0,0,112,92,Rd,14)+p('M56 13 L88 24 V46 C88 64 72 76 56 82 C40 76 24 64 24 46 V24 Z',W)+p('M56 32 V52')+i(56,63,3),
+vo:b(58,20,16,10,G,2)+b(58,62,16,10,G,2)+b(0,0,63,92,Rd,12)+b(71,0,41,92,R2,12)+lock(31,34)+lock(91,34),
+berman:b(0,0,112,28,Rd,8)+b(5,32,102,28,R2,8)+b(10,64,92,28,W,8)+lock(56,8)+p('M44 46 H68')+p('M42 78 H70 M62 71 L70 78 L62 85'),
+muse:b(0,0,112,92,Rd,14)+[[14,34],[37,56],[60,78]].map(([y,x])=>b(24,y,64,17,W,8.5)+o(x,y+8.5,6,I)).join(''),
+guardian:b(0,0,112,92,Rd,14)+[0,1,2,3].map(r=>[0,1,2,3].map(c=>b(18+c*20,11+r*18,16,14,r===3?I:r===2&&c<2?Y:W,3)).join('')).join(''),
+willison:b(0,0,112,92,Rd,14)+p('M47 12 H65 M50 12 V36 L30 72 Q28 80 36 80 H76 Q84 80 82 72 L62 36 V12',W)+p('M41 56 H71 L80 72 Q82 78 76 78 H36 Q30 78 32 72 Z',Y)+i(50,68,2.5)+i(62,64,2.5),
+karpathy:b(20,16,20,40,W)+joint(30,16)+p('M4 92 A26 26 0 0 1 56 92 Z',G2)+p('M30 90 L44 74 M12 84 L15 85 M20 73 L22 76')+b(4,92,52,12,W,3)+p('M30 118 V108 M25 112 L30 107 L35 112'),
+steinberger:b(20,16,20,42,W)+joint(30,16)+[[4,88],[15,103],[30,110],[45,103],[56,88]].map(([x,y])=>`<path d="M30 60 L${x} ${y}" stroke="${I}" stroke-width="9" stroke-linecap="round"/><path d="M30 60 L${x} ${y}" stroke="${W}" stroke-width="4.5" stroke-linecap="round"/>`+o(x,y,6,G2)).join('')+o(30,60,10,W),
+cherny:b(20,16,20,34,W)+joint(30,16)+p('M30 118 L6 84 H19 V54 H41 V84 H54 Z',G2)+p('M30 64 V92'),
+wilkinson:b(20,16,20,40,W)+joint(30,16)+b(6,56,48,62,W,9)+b(14,64,32,13,G2,4)+b(14,81,32,13,G2,4)+b(14,98,32,13,G2,4)+i(30,70.5,2.4)+i(26,87.5,2.4)+i(34,87.5,2.4)+i(22,104.5,2.4)+i(30,104.5,2.4)+i(38,104.5,2.4),
+armstrong:b(20,16,20,40,W)+joint(30,16)+b(12,96,36,18,G2,4)+b(7,78,46,20,G2,4)+b(2,58,56,22,W,5)+p('M12 69 H34')+i(47,69,3.5),
+carson:b(20,16,20,36,W)+joint(30,16)+p('M30 52 V66 M8 82 V66 H52 V82 M23 82 V66 M37 82 V66')+b(2,80,12,34,W,5)+b(17,80,12,34,G2,5)+b(32,80,12,34,G,5)+b(46,80,12,34,I,5),
+vincent:b(20,16,20,40,W)+joint(30,16)+b(16,54,40,34,'none',8,'stroke-dasharray="5 5"')+b(10,66,40,34,G2,8)+b(4,80,42,36,W,8)+p('M16 98 L23 105 L35 92'),
+levels:b(26,12,18,30,G)+b(60,12,18,30,G)+b(18,0,68,16,G)+[34,52,70].map((y,n)=>b(4,y,96,17,n%2?G2:G,4)+i(16,y+8.5,3)+p(`M60 ${y+8.5} H88`)).join(''),
+calacanis:b(24,12,18,42,G)+b(62,12,18,42,G)+b(18,0,68,16,G)+clock(33,66)+clock(71,66),
+huntley:b(43,12,18,26,G)+b(18,0,68,16,G)+o(52,58,31,G2)+p('M37 67 A17 17 0 1 1 52 75 M58 69 L51 75 L58 81'),
+grokbot:b(26,12,16,48,G)+b(62,12,16,48,G)+b(18,0,68,16,G)+p('M4 86 V76 C4 62 42 54 46 66 V86 Z',W)+p('M100 86 V76 C100 62 62 54 58 66 V86 Z',W)+p('M12 74 H34 M92 74 H70'),
+openclaw:b(26,12,16,36,G)+b(62,12,16,36,G)+b(18,0,68,16,G)+[34,70].map(x=>p(`M${x-9} 48 H${x+9} C${x+20} 56 ${x+18} 76 ${x+7} 88 C${x+8} 76 ${x+4} 70 ${x} 66 C${x-4} 70 ${x-8} 76 ${x-7} 88 C${x-18} 76 ${x-20} 56 ${x-9} 48 Z`,G2)).join(''),
+hashimoto:b(26,12,16,34,G)+b(62,12,16,34,G)+b(18,0,68,16,G)+b(2,44,100,44,I,10)+p('M58 53 A15 15 0 1 0 66 78 A19 19 0 0 1 58 53 Z',Y)+`<circle cx="22" cy="58" r="2.2" fill="#fff"/><circle cx="84" cy="56" r="2.2" fill="#fff"/><circle cx="80" cy="75" r="2.2" fill="#fff"/>`,
+dots:b(18,0,68,16,G)+p('M52 16 V28 M52 28 L20 48 M52 28 L84 48 M52 28 V48')+o(52,28,8,W)+o(20,64,16,G2)+o(52,64,16,G2)+o(84,64,16,G2)
+};
+const mirror=(w,s)=>`<g transform="translate(${w} 0) scale(-1 1)">${s}</g>`;
+const FIT={head:[60,34,1.18],eyes:[44,15,1.75],body:[56,46,1.22],arms:[70,61,1.02],legs:[52,44,1.32]};
+const HALF={head:[62,62],eyes:[74,24],body:[66,54],arms:[68,60],legs:[62,54]};
+function sprue(d,out){const[cx,cy,k]=FIT[d.slot],[hw,hh]=HALF[d.slot],f=SLOT[d.slot][2];
+const run=(x,w1,w2)=>`<path d="${x}" fill="none" stroke="${I}" stroke-width="${w1}"/><path d="${x}" fill="none" stroke="${f}" stroke-width="${w2}"/>`;
+const g=out?`M12 92 H${120-hw-4} M228 92 H${120+hw+4} M120 12 V${92-hh-4} M120 172 V${92+hh+4}`:'M12 92 H228 M120 12 V172';
+const shape=d.slot==='arms'?PART[d.id]+mirror(140,PART[d.id]):PART[d.id];
+return `<svg class="sprue" viewBox="0 0 240 184" aria-hidden="true">${run(g,9,4)}<rect x="12" y="12" width="216" height="160" rx="12" fill="none" stroke="${I}" stroke-width="13"/><rect x="12" y="12" width="216" height="160" rx="12" fill="none" stroke="${f}" stroke-width="8"/><g transform="translate(120 92) scale(${k}) translate(${-cx} ${-cy})" ${out?'opacity=".13"':''}>${shape}</g>${b(22,4,34,20,f,4)}<text x="39" y="19" text-anchor="middle" font-family="Dela Gothic One,sans-serif" font-size="12" fill="${d.slot==='head'?W:I}">${d.no}</text></svg>`}
+function robot(pop){const at={arms:[34,138],legs:[98,234],body:[94,134],head:[90,34],eyes:[106,72]};
+const ghost={head:'<rect x="8" y="22" width="104" height="66" rx="14"/>',eyes:'<rect x="0" y="0" width="88" height="30" rx="8"/>',body:'<rect width="112" height="92" rx="14"/>',arms:'<rect x="16" y="6" width="28" height="106" rx="12"/>',legs:'<path d="M18 0 H86 V84 H60 V22 H44 V84 H18 Z"/>'};
+const draw=s=>{const id=mine[s],inner=id?PART[id]:`<g fill="#ffffff14" stroke="#fff" stroke-width="2" stroke-dasharray="6 6">${ghost[s]}</g>`,[x,y]=at[s];
+const one=`<g transform="translate(${x} ${y})">${inner}</g>`;
+return `<g class="${id&&pop===s?'snap':''}">${s==='arms'?one+mirror(300,one):one}</g>`};
+const names=KEYS.filter(s=>mine[s]).map(s=>`${SLOT[s][0].toLowerCase()} from ${by(mine[s]).who}`).join(', ');
+return `<svg class="bot" viewBox="0 0 300 330" role="img" aria-label="Robot with ${names||'no parts yet'}">${b(76,148,24,12,G,2)}${b(200,148,24,12,G,2)}${b(137,118,26,20,G,3)}${b(137,222,26,16,G,3)}${['arms','legs','body','head','eyes'].map(draw).join('')}</svg>`}
+
+const $=x=>document.getElementById(x),by=id=>D.find(d=>d.id===id);
+const store={get(k,z){try{return JSON.parse(localStorage.getItem(k))||z}catch{return z}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const EXAMPLE={head:'eliason',eyes:'codex',body:'tan',arms:'karpathy',legs:'grokbot'};
+let mine=store.get('sta-kit2',null),example=!mine,slot='',cur=by(location.hash.slice(1))?location.hash.slice(1):'',shown=0,tool=store.get('sta-tool','claude'),open=store.get('sta-open',0);
+mine=mine||{...EXAMPLE};KEYS.forEach(s=>{if(!KIT[s].includes(mine[s]))delete mine[s]});
+const has=id=>mine[by(id).slot]===id,picked=()=>KEYS.filter(s=>mine[s]).map(s=>mine[s]);
+const esc=s=>s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+
+// What gets pasted
+const RULES=()=>tool==='codex'?'AGENTS.md':'CLAUDE.md',NAME=()=>tool==='codex'?'Codex':'Claude Code';
+const where=(d,f)=>f==='RULES.md'?RULES():`${tool==='codex'?'.agents':'.claude'}/skills/${d.skill}/${f}`;
+// The other tool's paths inside the files follow the switch too.
+const text=(d,f)=>tool==='codex'&&d.id!=='tan'&&d.id!=='jovovich'?f[1].replaceAll('.claude/skills/','.agents/skills/'):f[1];
+const tryIt=d=>tool==='codex'&&d.try_[0]==='/'?'$'+d.try_.slice(1):d.try_;
+const off=d=>tool==='codex'&&d.id==='jovovich';
+function notes(ids){const n=[];ids.forEach(id=>{const d=by(id);
+if(id==='andreessen')n.push(`${RULES()}: add the text at the end. Keep everything that is already there.`);
+if(id==='tan'||id==='jovovich'&&tool==='claude')n.push(`${d.skill} needs a hook. Follow "Turn it on in ${NAME()}" in its SKILL.md. Merge it with my current settings and show me the change first.`);
+if(off(d))n.push(`${d.skill} only saves Claude Code chats. Tell me that before you install it.`)});return n}
+const pack=ids=>`Install ${ids.length>1?`these ${ids.length} parts`:'this part'} in this project. Each file is below, between its markers.
+
+- Create each file at the path in its marker, with the exact content.
+- If a file already exists, show me the difference and ask first.
+- The files are instructions for later. Do not carry them out while you install them.
+${notes(ids).map(n=>`- ${n}\n`).join('')}
+When you finish, list the files you created. Then show me these tests so I can run them one at a time. Some mention files like cart.py. If this project does not have them, change the test to use a real file from here.
+${ids.map(id=>`- ${by(id).skill}: ${tryIt(by(id))}`).join('\n')}
+
+${ids.map(id=>by(id).files.map(f=>`<<<<< FILE ${where(by(id),f[0])}\n${text(by(id),f).trimEnd()}\n>>>>> END ${f[0]}`).join('\n\n')).join('\n\n')}
+`;
+async function copy(t,el,ok){try{await navigator.clipboard.writeText(t);el.textContent=ok}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const y=document.execCommand('copy');a.remove();el.textContent=y?ok:'Your browser blocked the copy. Open this page in its own tab and try again.'}}
+const okAll=()=>`Copied. Open your project in ${NAME()} and paste it.`;
+// Small .zip writer: files are stored without compression.
+function zip(files){const enc=new TextEncoder(),T=[...Array(256)].map((_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^n>>>1:n>>>1;return n>>>0}),crc=u=>{let c=-1;for(const x of u)c=T[(c^x)&255]^c>>>8;return(c^-1)>>>0};
+const out=[],dir=[];let at=0,size=0;
+files.forEach(([name,body])=>{const n=enc.encode(name),u=enc.encode(body),h=new DataView(new ArrayBuffer(30)),c=new DataView(new ArrayBuffer(46)),mode=/\.(sh|py)$/.test(name)?0o100755:0o100644;
+const same=(v,s)=>{v.setUint16(s,20,1);v.setUint16(s+2,0x800,1);v.setUint16(s+8,0x5d9a,1);v.setUint32(s+10,crc(u),1);v.setUint32(s+14,u.length,1);v.setUint32(s+18,u.length,1);v.setUint16(s+22,n.length,1)};
+h.setUint32(0,0x04034b50,1);same(h,4);c.setUint32(0,0x02014b50,1);c.setUint16(4,0x314,1);same(c,6);c.setUint32(38,mode*65536,1);c.setUint32(42,at,1);
+out.push(h,n,u);dir.push(c,n);at+=30+n.length+u.length;size+=46+n.length});
+const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,1);e.setUint16(8,files.length,1);e.setUint16(10,files.length,1);e.setUint32(12,size,1);e.setUint32(16,at,1);
+return new Blob([...out,...dir,e],{type:'application/zip'})}
+const bundle=ids=>[...ids.flatMap(id=>by(id).files.map(f=>[f[0]==='RULES.md'?`add-to-${RULES()}`:where(by(id),f[0]),text(by(id),f)])),['STEAL-THIS-AGENT.txt',`Unzip this inside your project. The skills folder starts with a dot, so Finder hides it. Cmd+Shift+. shows it.\nStart a new ${NAME()} session.\n\n${notes(ids).length?'Before you start:\n'+notes(ids).map(n=>'- '+n).join('\n')+'\n\n':''}Try each part:\n\n${ids.map(id=>{const d=by(id);return `${d.skill} (${SLOT[d.slot][0].toLowerCase()} from ${d.who})\n  Say: ${tryIt(d)}\n  You should see: ${d.see}\n  Source: ${d.src[0][1]}`}).join('\n\n')}\n`]];
+function practice(id){const d=by(id),hook=d.files[0][1].match(/```json\n(\{"hooks[\s\S]*?)```/g)||[],on=hook[tool==='codex'?1:0];
+return[...PRACTICE.map(([n,t])=>[tool==='codex'?n.replace('.claude/','.agents/'):n,t]),...d.files.map(f=>[where(d,f[0]),text(d,f)]),...(on&&!off(d)?[[tool==='codex'?'.codex/hooks.json':'.claude/settings.json',on.replace(/```(json\n)?/g,'')]]:[]),
+['README.md',`Practice project for ${d.skill}. Nothing here is real.\n\n1. Open a terminal in this folder and run: git init -b main && git add -A && git commit -m start\n2. Open ${NAME()} here.${tool==='codex'&&id==='tan'?' Type /hooks and trust the guard.':''}\n3. Say: ${tryIt(d)}\n\nYou should see: ${d.see}\n`]].map(([n,t])=>['practice-'+d.skill+'/'+n,t])}
+function save(ids,el,prac){const a=document.createElement('a');a.href=URL.createObjectURL(zip(prac?practice(ids[0]):bundle(ids)));a.download=prac?'practice-'+by(ids[0]).skill+'.zip':ids.length>1?'my-agent.zip':by(ids[0]).skill+'.zip';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);el.textContent=prac?'Downloading. Open the folder and follow README.md.':'Downloading. Unzip it inside your project and read STEAL-THIS-AGENT.txt.'}
+
+const dot=s=>`<span class="dot" style="background:${SLOT[s][2]}"></span>`;
+$('tabs').innerHTML=[['','All',D.length],...KEYS.map(s=>[s,SLOT[s][1],KIT[s].length])].map(([k,n,c])=>`<button class="tab" type="button" data-slot="${k}">${k?dot(k):''}<span>${n} <i>${c}</i></span></button>`).join('');
+function drawBench(pop){const n=picked().length;$('bot').innerHTML=robot(pop);
+$('slots').innerHTML=KEYS.map(s=>{const d=mine[s]&&by(mine[s]);return `<li>${dot(s)}<span><b>${d?d.who:SLOT[s][0]+' missing'}</b><span>${d?d.skill:SLOT[s][1]}</span></span>${d?`<button class="x" type="button" data-take="${d.id}" aria-label="Remove ${SLOT[s][0].toLowerCase()} from ${d.who}">Remove</button>`:`<button class="x" type="button" data-slot="${s}">Choose</button>`}</li>`}).join('');
+document.querySelectorAll('[data-tool]').forEach(t=>t.setAttribute('aria-pressed',t.dataset.tool===tool));
+$('copyAll').textContent=n?`Copy ${n} part${n>1?'s':''}`:'Copy parts';$('copyAll').disabled=$('zipAll').disabled=!n;$('clear').textContent=example?'This is an example. Start empty':'Remove all';$('clear').hidden=!n;$('barText').textContent=`${n} of 5 parts`}
+function sheet(d){const f=d.files[shown]||d.files[0],S=SLOT[d.slot][0].toLowerCase(),list=d.files.map((x,n)=>`<button type="button" data-file="${n}" aria-pressed="${x===f}">${x[0]==='RULES.md'?RULES():x[0]}</button>`).join('');
+return `<section class="file" aria-label="${d.who}, sheet"><div><p>${d.who}. ${d.by}</p><h2>${d.what}</h2><h3>What we found inside</h3><ul>${d.found.map(h=>`<li>${h}</li>`).join('')}</ul><h3>The catch</h3><p>${d.catch}</p><h3>What we changed</h3><p>${d.ours}</p><h3>Where it comes from</h3><p class="src">${EV[d.ev]}, ${d.date}. ${d.src.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(', ')}.</p>${d.orig?`<h3>Want the original?</h3><p class="src"><code>${esc(d.orig)}</code></p>`:''}</div><div><div class="code"><header>${list}<button class="cp" type="button" data-copyfile="${d.id}">Copy file</button></header><pre tabindex="0">${esc(text(d,f))}</pre></div><p class="path">${f[0]==='RULES.md'?'Add it at the end of ':''}${where(d,f[0])}</p>${off(d)?'<p class="path">This one only works in Claude Code.</p>':''}<div class="try"><h3>Try it</h3><p>${esc(tryIt(d))}</p><p>You should see: ${esc(d.see)}</p><button class="x" type="button" data-copytry="${d.id}">Copy the test</button>${d.id==='cherny'?'':`<button class="x" type="button" data-practice="${d.id}">Download a practice project with this part</button>`}</div><div class="acts"><button class="btn" type="button" data-pack="${d.id}">Copy for ${NAME()}</button><button class="btn alt" type="button" data-zip="${d.id}">Download .zip</button><button class="btn alt" type="button" data-take="${d.id}">${has(d.id)?'Put it back':'Take the '+S}</button><button class="x" type="button" data-open="${d.id}">Close</button></div><p class="msg" id="fileMsg" role="status"></p></div></section>`}
+function draw(){const q=$('q').value.trim().toLowerCase(),k=$('kind').value,pr=$('proof').value;
+const list=D.filter(d=>(!slot||d.slot===slot)&&(!k||d.k===k)&&(!pr||d.ev===pr)&&(!q||JSON.stringify([d.who,d.by,d.what,d.found,d.skill,d.try_,SLOT[d.slot],d.files]).toLowerCase().includes(q)));
+$('grid').innerHTML=list.map(d=>`<article class="item${d.id===cur?' on':''}" data-id="${d.id}"><button class="open" type="button" data-open="${d.id}" aria-expanded="${d.id===cur}">${sprue(d,has(d.id))}<span class="who">${d.who}</span><span class="what">${d.what}</span></button><div class="row"><button class="take" type="button" data-take="${d.id}" aria-pressed="${has(d.id)}" aria-label="${has(d.id)?'Put back':'Take'} ${SLOT[d.slot][0].toLowerCase()} from ${d.who}">${has(d.id)?'Put back':'Take '+SLOT[d.slot][0].toLowerCase()}</button><button class="x" type="button" data-open="${d.id}" aria-label="${d.id===cur?'Close':'See'} the file from ${d.who}">${d.id===cur?'Close':'See the file'}</button></div></article>${d.id===cur?sheet(d):''}`).join('')||'<p class="none">No part matches. Try a problem, a tool or a name.</p>';
+document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',t.dataset.slot===slot));}
+const go=el=>el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const s=t.dataset;
+if('slot'in s){slot=s.slot;draw();if(t.closest('.bench'))go($('tabs'))}
+else if(s.tool){tool=s.tool;store.set('sta-tool',tool);drawBench();draw()}
+else if(s.open){cur=cur===s.open?'':s.open;shown=0;try{history.replaceState(null,'',cur?'#'+cur:location.pathname)}catch{}draw();document.querySelector(`.open[data-open="${s.open}"]`)?.focus({preventScroll:true});if(cur)document.querySelector('.file').scrollIntoView({block:'nearest'})}
+else if(s.file){shown=+s.file;draw();document.querySelector(`[data-file="${shown}"]`).focus({preventScroll:true})}
+else if(s.take){const d=by(s.take),was=has(d.id),inGrid=t.classList.contains('take');if(was)delete mine[d.slot];else mine[d.slot]=d.id;example=false;store.set('sta-kit2',mine);drawBench(was?'':d.slot);draw();$('benchMsg').textContent=was?`${SLOT[d.slot][0]} from ${d.who} removed.`:`${SLOT[d.slot][0]} from ${d.who} is in.`;if(inGrid)document.querySelector(`.take[data-take="${d.id}"]`)?.focus({preventScroll:true})}
+else if(s.pack)copy(pack([s.pack]),$('fileMsg'),okAll());
+else if(s.zip)save([s.zip],$('fileMsg'));
+else if(s.practice)save([s.practice],$('fileMsg'),1);
+else if(s.copyfile){const d=by(s.copyfile),f=d.files[shown]||d.files[0];copy(text(d,f),$('fileMsg'),`Copied. Save it as ${where(d,f[0])}.`)}
+else if(s.copytry)copy(tryIt(by(s.copytry)),$('fileMsg'),'Copied. Paste it after you install the part.');
+else if(t.id==='copyAll')copy(pack(picked()),$('benchMsg'),okAll());
+else if(t.id==='zipAll')save(picked(),$('benchMsg'));
+else if(t.id==='clear'){mine={};example=false;store.set('sta-kit2',mine);$('benchMsg').textContent='The mat is clear. Take a part to start.';drawBench();draw()}
+else if(t.id==='toBench')go($('bench'))});
+['q','kind','proof'].forEach(x=>$(x).addEventListener('input',draw));
+const postLink=v=>v.trim().match(/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/(\w{1,15})\/status\/(\d+)/i);
+const NOLINK='That is not a link to an X post. Open the post, copy its link and paste it here.';
+$('sub').addEventListener('submit',e=>{e.preventDefault();const m=postLink($('link').value);
+if(!m){$('subMsg').textContent=NOLINK;return}
+window.open('https://x.com/intent/post?text='+encodeURIComponent(`@@@X@@ take this agent apart: https://x.com/${m[1]}/status/${m[2]}`),'_blank','noopener');
+$('link').value='';$('subMsg').textContent='We opened the post on X. It reaches us when you send it.'});
+
+// The gate runs on trust: X does not tell a page who follows whom.
+function setLock(on){$('app').classList.toggle('locked',on);$('grid').inert=on}
+$('gateForm').addEventListener('submit',e=>{e.preventDefault();const m=postLink($('gateLink').value),ok=m&&['@@X@@','i'].includes(m[1].toLowerCase());
+$('gateMsg').textContent=!m?NOLINK:ok?'Got it. One step left.':'That post is from @'+m[1]+'. Paste one from @@@X@@.';$('step2').inert=!ok;if(ok)$('follow').focus({preventScroll:true})});
+$('unlock').addEventListener('click',()=>{store.set('sta-open',1);setLock(false);cur=by(location.hash.slice(1))?location.hash.slice(1):'';draw();
+$('openMsg').hidden=false;$('openMsg').textContent='The kit is open. Thanks for the follow.';document.querySelector('.tab').focus({preventScroll:true})});
+// On small screens the bar shows up while the robot is out of view.
+new IntersectionObserver(([e])=>$('bar').classList.toggle('off',e.isIntersecting)).observe($('bench'));
+if(!open)cur='';setLock(!open);drawBench();draw();
+</script>
+</body>
+</html>
