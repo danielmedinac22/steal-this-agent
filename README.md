@@ -1,8 +1,8 @@
 # Steal this agent
 
-What’s wrong with your agent? Pick the problem and take a part from someone who worked on it.
+Fix your agent with parts from famous ones.
 
-36 parts from real AI agents, by people like Andrej Karpathy, Garry Tan and Claire Vo, and from bots like Grok Bot and Cursor. Each one is a small file for Claude Code or Codex.
+41 parts from Karpathy, Garry Tan, Claire Vo, Cursor, Grok Bot, T3 Code and more. Each one is a small file for Claude Code or Codex.
 
 **[Open the kit](https://steal-this-agent.vercel.app)**
 
@@ -24,10 +24,11 @@ npx skills add danielmedinac22/steal-this-agent --skill proof-audit
 
 Read a file before you install it, like any code from the internet.
 
-Three parts need one more step:
+Four parts need one more step:
 
 - `command-guard` and `keep-every-word` run as hooks. Follow "Turn it on" in their SKILL.md. `keep-every-word` only works in Claude Code.
 - `no-flattery` is text for the end of your CLAUDE.md or AGENTS.md. Copy it from [skills/no-flattery/RULES.md](skills/no-flattery/RULES.md).
+- `pr-watch` needs the GitHub CLI, signed in.
 
 ## The parts
 
@@ -49,8 +50,9 @@ The last column says how we know:
 | [`skill-patcher`](skills/skill-patcher) | Hermes Agent | Edits its own skills when you correct it | [published](https://github.com/NousResearch/hermes-agent/blob/6a133942eef9ec1ea3e2ceeef19dc043e1083326/agent/background_review.py) |
 | [`search-before-answer`](skills/search-before-answer) | Tobi Lütke | Finds your note, then reads all of it | [published](https://github.com/tobi/qmd/blob/efce8a2f0e4a4e0a7de00757e1dd4c786691d779/skills/qmd/SKILL.md) |
 | [`live-plan`](skills/live-plan) | Manus | Rewrites its plan after every step | [described](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus) |
+| [`docs-worth-keeping`](skills/docs-worth-keeping) | T3 Code | Writes down only what the code can’t say | [published](https://github.com/pingdotgg/t3code/blob/f7b9de6b49ffa59d9b9081a008fb291754011bd0/AGENTS.md) |
 
-### Eyes: “It says done too soon”
+### Eyes: “Says done too soon”
 
 | Part | From | What it does | Source |
 |---|---|---|---|
@@ -62,8 +64,9 @@ The last column says how we know:
 | [`skill-evals`](skills/skill-evals) | Greg Isenberg | Tests a skill overnight and keeps what helps | [described](https://x.com/gregisenberg/status/2128546860163879229) |
 | [`ask-the-advisor`](skills/ask-the-advisor) | Perplexity Computer | Asks a stronger model three times | [captured](https://github.com/asgeirtj/system_prompts_leaks/blob/cf1f57535147f21b67978bb049f93fea4f7d1632/Perplexity/perplexity-computer.md) |
 | [`interview-first`](skills/interview-first) | Matt Pocock | Interviews you before it builds | [published](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/productivity/grilling/SKILL.md) |
+| [`every-surface`](skills/every-surface) | T3 Code | Checks every place a change has to reach | [published](https://github.com/pingdotgg/t3code/blob/f7b9de6b49ffa59d9b9081a008fb291754011bd0/AGENTS.md) |
 
-### Body: “I don’t trust it with access”
+### Body: “I don’t trust it”
 
 | Part | From | What it does | Source |
 |---|---|---|---|
@@ -73,8 +76,9 @@ The last column says how we know:
 | [`permission-slips`](skills/permission-slips) | Meta Muse | Every permission has a limit and an end date | [captured](https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse) |
 | [`risk-table`](skills/risk-table) | Codex auto-review | Scores the danger and the permission apart | [published](https://github.com/openai/codex/blob/2c3aa99b28a441c46d5ccff3deb0e794d7cef93b/codex-rs/prompts/templates/guardian/policy_template.md) |
 | [`throwaway-lab`](skills/throwaway-lab) | Simon Willison | Experiments far away from your real work | [published](https://github.com/simonw/research/blob/76b42ec15d6e110effda89884964683159d43f8d/AGENTS.md) |
+| [`safe-stop`](skills/safe-stop) | T3 Code | Only stops what it started | [published](https://github.com/pingdotgg/t3code/blob/f7b9de6b49ffa59d9b9081a008fb291754011bd0/AGENTS.md) |
 
-### Arms: “I still do all the work”
+### Arms: “I do all the work”
 
 | Part | From | What it does | Source |
 |---|---|---|---|
@@ -85,8 +89,9 @@ The last column says how we know:
 | [`one-queue`](skills/one-queue) | Brian Armstrong | All decisions wait for you in one list | [described](https://x.com/brian_armstrong/status/2119112609223827547) |
 | [`act-or-ask`](skills/act-or-ask) | Ryan Carson | Knows what to do alone and what to ask | [published](https://github.com/snarktank/clawchief/tree/1fcd1b61357963c1bc6f396a93ef0bd5f9a9c7c1) |
 | [`fresh-worker`](skills/fresh-worker) | Jesse Vincent | A new agent for every task in the plan | [published](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development/SKILL.md) |
+| [`bug-detective`](skills/bug-detective) | T3 Code | Turns “it’s broken” into a cause and a report | [published](https://github.com/pingdotgg/t3code/blob/f7b9de6b49ffa59d9b9081a008fb291754011bd0/.github/triage/PLAYBOOK.md) |
 
-### Legs: “It stops when I leave”
+### Legs: “Stops when I leave”
 
 | Part | From | What it does | Source |
 |---|---|---|---|
@@ -97,12 +102,13 @@ The last column says how we know:
 | [`standing-orders`](skills/standing-orders) | OpenClaw | You give the job once, the schedule repeats it | [published](https://github.com/openclaw/openclaw/blob/6f2b3a16cb2aed54668ba1a1c42583562bfef116/docs/automation/standing-orders.md) |
 | [`end-of-day-shift`](skills/end-of-day-shift) | Mitchell Hashimoto | Leaves work running when you log off | [described](https://mitchellh.com/writing/my-ai-adoption-journey) |
 | [`read-only-researcher`](skills/read-only-researcher) | OpenAI Dots | Looks for what you missed and touches nothing | [captured](https://github.com/asgeirtj/system_prompts_leaks/blob/cf1f57535147f21b67978bb049f93fea4f7d1632/OpenAI/dots/dreamer.md) |
+| [`pr-watch`](skills/pr-watch) | T3 Code | Wakes up when your pull request needs it | [published](https://github.com/pingdotgg/t3code/blob/f7b9de6b49ffa59d9b9081a008fb291754011bd0/apps/server/src/mcp/toolkits/pullRequests/tools.ts) |
 
 Every file is our own version, in our own words. The kit shows what we found in each original, where it falls short and what we changed.
 
 ## Tested
 
-We ran the test for each part once in Claude Code, in a clean project, and fixed the ones that failed. In Codex we only ran `proof-audit` from start to finish. The other parts use the same files there, so tell us if one breaks.
+We ran the test for each part once in Claude Code, in a clean project, and fixed the ones that failed. The exception is `pr-watch`: we tested its script with simulated pull requests and one real one. In Codex we only ran `proof-audit` from start to finish. The other parts use the same files there, so tell us if one breaks.
 
 ## Add a part
 
@@ -112,6 +118,6 @@ To change the page, edit `page.html`, `parts.py` or `skills/`, then run `python3
 
 ## License
 
-MIT for the files in this repo. The originals belong to their authors and keep their own licenses.
+MIT for the files in this repo. The originals belong to their authors and keep their own licenses. Logos belong to their owners. The icon files come from [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT).
 
 Not affiliated with or endorsed by anyone listed. Last checked December 26, 2026.

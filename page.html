@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Steal this agent</title>
-<meta name="description" content="@@COUNT@@ parts from real AI agents, by Karpathy, Garry Tan, Claire Vo, Grok Bot and more. Each one is a file you can paste into Claude Code or Codex.">
+<meta name="description" content="@@COUNT@@ parts from real AI agents, from Karpathy, Garry Tan, Cursor, Grok Bot, T3 Code and more. Each one is a file you can paste into Claude Code or Codex.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="What’s wrong with your agent?">
-<meta property="og:description" content="@@COUNT@@ parts taken from real AI agents. Pick your problem, paste the fix.">
+<meta property="og:title" content="Fix your agent with parts from famous ones">
+<meta property="og:description" content="@@COUNT@@ parts to paste into Claude Code or Codex. From Karpathy, Garry Tan, Cursor, Grok Bot, T3 Code and more.">
 <meta property="og:url" content="@@URL@@">
 <meta property="og:image" content="@@URL@@/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -29,35 +29,58 @@ h1,h2,h3,p,ul{margin:0}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--head);outline-offset:2px}
+[hidden]{display:none!important}
+.logo{display:inline-block;flex:none;width:1.75em;height:1.75em;border-radius:.45em;background:#fff center/68% no-repeat;vertical-align:-.5em}
+@@LOGOCSS@@
+/* First screen: one idea, one action. */
+.land{max-width:1280px;min-height:100vh;margin:0 auto;padding:32px 40px;display:grid;grid-template:"say show" auto "from from" auto/minmax(0,1fr) minmax(0,1fr);gap:36px 56px;align-content:center;align-items:center}
+.say{grid-area:say}
+.say h1{font-size:clamp(38px,5.1vw,66px)}
+.say .lede{font-size:20px;color:var(--ink)}
+.gate{background:var(--sheet);border-radius:16px;padding:22px 24px 14px;margin-top:30px;max-width:540px}
+.gate h2{font-size:18px;font-weight:700}
+.gate a:not(.btn){color:var(--ink)}
+.gate form{margin:12px 0 6px}.gate input{background:var(--ground)}
+.gate .btn{padding:13px 20px}
+.gate .go{margin:12px 0 6px}
+a.btn{text-decoration:none;display:inline-block}
+.show{grid-area:show;position:relative;background-color:var(--mat);border-radius:20px;padding:34px 0;background-image:linear-gradient(#ffffff1f 1px,transparent 1px),linear-gradient(90deg,#ffffff1f 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+.show .bot{max-width:none;width:66%;margin:0 auto}
+.tag{position:absolute;display:flex;align-items:center;gap:7px;background:#fff;border-radius:10px;padding:5px 13px 5px 11px;font-weight:700;font-size:16px;line-height:1.75;white-space:nowrap}
+.tag .logo,.from .logo{background-size:86%}.from .logo{width:2.1em;height:2.1em}
+.tag.head{right:7%;top:9%}.tag.eyes{left:6%;top:24%}.tag.body{right:4%;top:43%}.tag.arms{left:4%;top:71%}.tag.legs{right:9%;top:81%}
+.from{grid-area:from;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:center;font-weight:700}
+.from span{display:flex;align-items:center;gap:8px}
+.from .fine{flex-basis:100%;text-align:center;max-width:none;margin:4px 0 0;font-weight:500}
 .app{background:var(--ground);max-width:1520px;margin:0 auto;padding:28px;display:grid;grid-template:"intro bench" auto "lib bench" 1fr/minmax(0,1fr) 388px;gap:28px 36px}
 .intro{grid-area:intro}
-.name{font-weight:700;margin-bottom:20px}
-h1{font:400 clamp(32px,4.1vw,54px)/1.08 var(--display);letter-spacing:-.015em;text-wrap:balance}
-.lede{color:var(--soft);font-size:17px;max-width:62ch;margin-top:16px}
+.name{font-weight:700;margin-bottom:14px}
+h1{font:400 clamp(28px,3.3vw,42px)/1.06 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.lede{margin-top:18px}
 
 .bench{grid-area:bench}
 .mat{position:sticky;top:20px;color:#fff;border-radius:16px;padding:20px;background-color:var(--mat);
   background-image:linear-gradient(#ffffff1f 1px,transparent 1px),linear-gradient(90deg,#ffffff1f 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
 .bot{display:block;width:100%;max-width:290px;margin:0 auto 10px}
 .slots{list-style:none;padding:0;background:var(--mat2);border-radius:10px}
-.slots li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 12px;line-height:1.25;font-size:15px}
+.slots li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding:4px 12px;font-size:16px}
 .slots li+li{border-top:1px solid #ffffff24}
-.slots b{display:block;font-weight:700}
-.slots span span{color:#cfe6df}
+.slots b{font-weight:700}
+.slots b .logo,.who .logo,.kicker .logo{margin-right:7px}
+.slots .empty{color:#cfe6df}
 .dot{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--ink);flex:none}
 .x{border:0;background:none;text-decoration:underline;text-underline-offset:3px;padding:6px 0;font-size:14px}
 .mat .x{color:#fff}.mat :focus-visible{outline-color:#fff}
 .use{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 10px}
 .seg{display:flex;background:var(--mat2);border-radius:9px;padding:3px}
-.seg button{border:0;border-radius:7px;background:none;color:#fff;padding:6px 12px;font-size:15px}
+.seg button{display:flex;align-items:center;gap:6px;border:0;border-radius:7px;background:none;color:#fff;padding:4px 11px 4px 6px;font-size:15px}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:700}
 .go{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.mat .go .btn{flex:1 0 100%;font-size:18px;padding:14px 16px}
 .btn{border:0;border-radius:9px;background:var(--ink);color:#fff;font-weight:700;padding:11px 16px}
 .btn:hover{background:#2a3763}
 .mat .btn{background:var(--eyes);color:var(--ink)}
 .mat .btn:hover{background:#ffd95c}
-.mat .btn.alt{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
-.mat .btn.alt:hover{background:var(--mat2)}
 .btn:disabled{opacity:.5;cursor:default}
 .btn.alt{background:none;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
 .btn.alt:hover{background:var(--ground)}
@@ -65,21 +88,26 @@ h1{font:400 clamp(32px,4.1vw,54px)/1.08 var(--display);letter-spacing:-.015em;te
 .mat .msg{margin-top:8px}
 
 .lib{grid-area:lib;min-width:0}
-.tabs{display:flex;flex-wrap:wrap;gap:8px}
-.tab{display:flex;align-items:center;gap:8px;border:0;border-radius:9px;background:var(--sheet);padding:9px 13px;text-align:left;line-height:1.25}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{display:flex;align-items:center;gap:7px;border:0;border-radius:9px;background:var(--sheet);padding:10px;font-size:15px;text-align:left;line-height:1.25}
 .tab i{font-style:normal;color:var(--soft)}
 .tab:hover{background:#f6f8fb}
 .tab[aria-pressed=true]{background:var(--ink);color:#fff}.tab[aria-pressed=true] i{color:#c5cde0}
-.find{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 24px}
+.find{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:14px 0 26px}
+.makers{display:flex;flex-wrap:wrap;gap:6px}
+.maker{border:0;background:var(--sheet);border-radius:9px;height:42px;min-width:42px;padding:0 7px;font-weight:700;font-size:15px;display:grid;place-items:center}
+.maker .logo{font-size:16px;background-color:transparent;background-size:86%}
+.maker:hover{background:#f6f8fb}.maker[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink)}
+.whole{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;flex-basis:100%}
 input,select{background:var(--sheet);border:1.5px solid transparent;border-radius:9px;padding:10px 12px;min-width:0}
 input::placeholder{color:#626d86}
-.find input{flex:1 1 220px}
+.find input{flex:1 1 150px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(222px,1fr));gap:30px 22px;grid-auto-flow:dense}
 .item{min-width:0;display:flex;flex-direction:column}
 .open{display:block;border:0;background:none;padding:0;text-align:left;border-radius:14px}
 .sprue{display:block;width:100%;height:auto}
 .who{display:block;font-weight:700;font-size:17px;line-height:1.25;margin-top:10px}
-.what{display:block;line-height:1.35;margin-top:3px;color:var(--soft)}
+.what{display:block;line-height:1.35;margin-top:4px;color:var(--soft)}
 .open:hover .who,.item.on .who{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .row{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;margin-top:auto;padding-top:10px}
 .take{border:0;border-radius:8px;background:var(--ink);color:#fff;font-weight:700;font-size:14.5px;padding:8px 12px;white-space:nowrap}
@@ -88,7 +116,10 @@ input::placeholder{color:#626d86}
 .none{grid-column:1/-1;padding:20px 0;color:var(--soft)}
 
 .file{grid-column:1/-1;min-width:0;background:var(--sheet);border-radius:16px;padding:24px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px 30px}
-.file h2{font:400 25px/1.16 var(--display);text-wrap:balance;margin:4px 0 16px}
+.file h2{font:400 27px/1.14 var(--display);text-wrap:balance;margin:8px 0 14px}
+.file .btn{padding:12px 18px}
+details{margin-top:18px;border-top:1px solid var(--rule);padding-top:12px}
+summary{font-weight:700;cursor:pointer}
 .file h3{font-size:16px;font-weight:700;margin:14px 0 3px}
 .file ul{padding-left:19px}.file li{margin:3px 0}
 .src{color:var(--soft);overflow-wrap:anywhere}.src a{color:var(--ink)}
@@ -106,28 +137,17 @@ input::placeholder{color:#626d86}
 .try p+p{margin-top:8px;color:var(--soft)}
 .acts{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:16px}
 
-.more{margin-top:44px;padding-top:24px;border-top:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:28px 36px}
+.more{margin-top:48px;padding-top:24px;border-top:1.5px solid var(--ink)}
 .more h2{font:400 21px/1.2 var(--display);margin-bottom:6px}
-.more p,.more dd{color:var(--soft);max-width:56ch}
-.more dl{margin:0}.more dt{font-weight:700;margin-top:8px}.more dd{margin:0}
+.more form{max-width:520px}
 form{display:flex;gap:8px;margin:14px 0 8px}form input{flex:1}
 .fine a{color:var(--ink)}
-/* The gate: paste a post link, follow, open. Until then the kit shows through but cannot be used. */
-.gate{display:none;background:var(--sheet);border-radius:16px;margin-bottom:30px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.step{padding:22px 24px}.step+.step{border-left:1.5px dashed var(--legs)}
-.step h2{font:400 21px/1.2 var(--display);margin-bottom:6px}
-.step p{color:var(--soft)}.step .msg{color:var(--ink);margin:0}.step a:not(.btn){color:var(--ink)}
-.step input{background:var(--ground)}
-.step .go{margin-top:14px}
-a.btn{text-decoration:none;display:inline-block}
-.step[inert]{opacity:.45}
-.locked .gate{display:grid}
-.locked :is(.tabs,.find,.more,.fine,.bar,.use,.mat .go,.mat .msg,.slots .x,.item .row){display:none}
-.locked .grid{max-height:430px;overflow:hidden;-webkit-mask:linear-gradient(#000 35%,transparent);mask:linear-gradient(#000 35%,transparent)}
-.fine{font-size:14px;margin-top:28px;color:var(--soft);max-width:90ch}
+.fine{font-size:14px;margin-top:20px;color:var(--soft);max-width:80ch}
 .bar{display:none}
 @media(max-width:1180px){.file{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1020px){
+  .land{grid-template:"say" "show" "from"/minmax(0,1fr);padding:26px 22px;gap:28px;align-content:start}
+  .gate{max-width:none}.show{max-width:560px;width:100%;margin:0 auto}
   .app{grid-template:"intro" "lib" "bench"/minmax(0,1fr);padding:22px;gap:24px}
   .mat{position:static;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 22px;align-items:center}
   .bot{margin:0 auto}
@@ -140,74 +160,75 @@ a.btn{text-decoration:none;display:inline-block}
   .app{padding:18px 16px}
   .mat{grid-template-columns:minmax(0,1fr)}.bot{max-width:240px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
-  .take{width:100%}.find select{flex:1 1 150px}
+  .take{width:100%}.item .x{display:none}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:3px 16px}.tab{flex:none}
   .file{padding:18px}
-  .gate{grid-template-columns:minmax(0,1fr)}.step{padding:18px}.step+.step{border-left:0;border-top:1.5px dashed var(--legs)}
+  .land{padding:20px 16px}.say .lede{font-size:18px}.gate{padding:18px 18px 10px;margin-top:22px}
+  .show .bot{width:52%}.tag.head,.tag.body{right:3%}.tag.eyes,.tag.arms{left:3%}.tag.legs{right:5%}.tag{font-size:14px;padding:3px 9px 3px 8px;gap:5px}.tag .dot{width:11px;height:11px}
+  .from{gap:10px 16px;font-size:15px}
 }
 @media(prefers-reduced-motion:no-preference){
   .snap{animation:snap .26s cubic-bezier(.2,1.5,.4,1)}
   @keyframes snap{from{transform:translateY(-16px)}}
+  /* The one big moment: the robot is built from its parts as the page opens. */
+  .show .p,.tag{animation:land .42s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:calc(.25s + var(--n)*.16s)}
+  @keyframes land{from{transform:translateY(-34px);opacity:0}}
 }
 </style>
 </head>
 <body>
-<div class="app locked" id="app">
+<main class="land" id="land">
+  <div class="say">
+    <p class="name">Steal this agent</p>
+    <h1>Fix your agent with parts from famous ones.</h1>
+    <p class="lede">For <i class="logo l-claudecode"></i> Claude Code and <i class="logo l-codex"></i> Codex.</p>
+    <section class="gate" aria-label="Get in">
+      <div id="step1">
+        <h2>To get in, paste any post from <a href="https://x.com/@@X@@" target="_blank" rel="noopener">@@@X@@</a></h2>
+        <form id="gateForm"><input id="gateLink" aria-label="Link to a post from @@@X@@" placeholder="https://x.com/@@X@@/status/..." inputmode="url" autocomplete="off"><button class="btn" type="submit">Continue</button></form>
+        <p class="msg" id="gateMsg" role="status"></p>
+      </div>
+      <div id="step2" hidden>
+        <h2>Last step: follow @@@X@@</h2>
+        <div class="go"><a class="btn" id="follow" href="https://x.com/intent/follow?screen_name=@@X@@" target="_blank" rel="noopener">Follow @@@X@@</a><button class="btn alt" id="unlock" type="button">I followed, open it</button></div>
+        <p class="msg" role="status">Come back here after you follow.</p>
+      </div>
+    </section>
+  </div>
+  <div class="show" id="show"></div>
+  <div class="from" id="from"></div>
+</main>
+<div class="app" id="app" hidden>
   <header class="intro">
     <p class="name">Steal this agent</p>
     <h1>What’s wrong with your agent?</h1>
-    <p class="lede">Pick the problem and take a part from someone who worked on it. We took apart real setups, from Karpathy to Grok Bot, and rebuilt each one as a file you paste into Claude Code or Codex.</p>
   </header>
   <section class="bench" id="bench" aria-label="Your agent">
     <div class="mat">
       <div id="bot"></div>
       <div>
         <ul class="slots" id="slots"></ul>
-        <div class="use"><span>I use</span><div class="seg" id="tool" role="group" aria-label="Your coding agent"><button type="button" data-tool="claude">Claude Code</button><button type="button" data-tool="codex">Codex</button></div></div>
-        <div class="go"><button class="btn" id="copyAll" type="button"></button><button class="btn alt" id="zipAll" type="button">Download .zip</button><button class="x" id="clear" type="button"></button></div>
+        <div class="use"><span>I use</span><div class="seg" id="tool" role="group" aria-label="Your coding agent"><button type="button" data-tool="claude"><i class="logo l-claudecode"></i>Claude Code</button><button type="button" data-tool="codex"><i class="logo l-codex"></i>Codex</button></div></div>
+        <div class="go"><button class="btn" id="copyAll" type="button"></button><button class="x" id="zipAll" type="button">Download .zip</button><button class="x" id="clear" type="button"></button></div>
         <p class="msg" id="benchMsg" role="status"></p>
       </div>
     </div>
   </section>
   <main class="lib">
-    <section class="gate" id="gate" aria-label="Open the kit">
-      <div class="step">
-        <h2>1. Paste a post link</h2>
-        <p>Any post from <a href="https://x.com/@@X@@" target="_blank" rel="noopener">@@@X@@</a>. The one that brought you here works.</p>
-        <form id="gateForm"><input id="gateLink" aria-label="Link to a post from @@@X@@" placeholder="https://x.com/@@X@@/status/123" inputmode="url" autocomplete="off"><button class="btn" type="submit">Continue</button></form>
-        <p class="msg" id="gateMsg" role="status"></p>
-      </div>
-      <div class="step" id="step2" inert>
-        <h2>2. Follow @@@X@@</h2>
-        <p>Follow on X, then come back here and open the kit.</p>
-        <div class="go"><a class="btn" id="follow" href="https://x.com/intent/follow?screen_name=@@X@@" target="_blank" rel="noopener">Follow @@@X@@</a><button class="btn alt" id="unlock" type="button">I followed, open the kit</button></div>
-      </div>
-    </section>
-    <p class="msg" id="openMsg" role="status" hidden></p>
     <div class="tabs" id="tabs" role="group" aria-label="Filter by problem"></div>
     <div class="find">
-      <input id="q" type="search" aria-label="Search parts" placeholder="Search: email, tests, overnight">
-      <select id="kind" aria-label="People or bots"><option value="">People and bots</option><option value="person">Only people</option><option value="bot">Only bots</option></select>
-      <select id="proof" aria-label="How we know"><option value="">Any evidence</option><option value="file">From what they published</option><option value="words">From what they described</option><option value="capt">From captured prompts</option></select>
+      <div class="makers" id="makers" role="group" aria-label="Filter by agent"></div>
+      <input id="q" type="search" aria-label="Search parts" placeholder="Search a name or a task">
+      <div class="whole" id="whole" hidden></div>
     </div>
     <div class="grid" id="grid"></div>
-    <div class="more">
-      <section>
-        <h2>How we took them apart</h2>
-        <dl>
-          <dt>From what they published</dt><dd>We read the code or the exact instructions they put online. Links go to the exact version we read when there is one.</dd>
-          <dt>From what they described</dt><dd>There is no public file. We rebuilt it from their posts and interviews.</dd>
-          <dt>From captured prompts</dt><dd>Outsiders extracted the bot’s instructions. The company has not confirmed them.</dd>
-        </dl>
-        <p style="margin-top:12px">Every file here is our own version, in our own words. Each sheet says what we changed.</p>
-      </section>
-      <section>
-        <h2>Seen another one?</h2>
-        <p>Paste the X post where someone shows their agent. We open a post to @@@X@@ with that link, ready for you to send. If we can take it apart, it becomes a new part and the post gets the credit.</p>
-        <form id="sub"><input id="link" aria-label="X post link" placeholder="https://x.com/name/status/123" inputmode="url"><button class="btn" type="submit">Suggest it</button></form>
-        <p class="msg" id="subMsg" role="status"></p>
-      </section>
-    </div>
-    <p class="fine">Not affiliated with or endorsed by anyone listed. Read a file before you install it, like any code from the internet. Setups change, so check the date on each sheet. Last checked December 26, 2026. All the files are on <a href="@@REPO@@" target="_blank" rel="noopener">GitHub</a>.</p>
+    <section class="more">
+      <h2>Seen another one?</h2>
+      <p>Paste the post where someone shows their agent. We open a post to @@@X@@, ready for you to send.</p>
+      <form id="sub"><input id="link" aria-label="X post link" placeholder="https://x.com/name/status/..." inputmode="url"><button class="btn" type="submit">Suggest it</button></form>
+      <p class="msg" id="subMsg" role="status"></p>
+      <p class="fine">Every file is our own version, in our own words. Read it before you install it. Not affiliated with anyone listed. Logos belong to their owners. Last checked December 26, 2026. All files on <a href="@@REPO@@" target="_blank" rel="noopener">GitHub</a>.</p>
+    </section>
     <div class="bar off" id="bar"><span id="barText"></span><button class="btn" id="toBench" type="button">See my agent</button></div>
   </main>
 </div>
@@ -215,11 +236,11 @@ a.btn{text-decoration:none;display:inline-block}
 const D=@@DATA@@;
 // A small fake project, so every test can run without touching real work.
 const PRACTICE=@@PRACTICE@@;
-const SLOT={head:['Head','It forgets','#3563f0'],eyes:['Eyes','It says done too soon','#ffc91f'],body:['Body','I don’t trust it with access','#ee3e38'],arms:['Arms','I still do all the work','#ffffff'],legs:['Legs','It stops when I leave','#98a4b8']};
+const SLOT={head:['Head','It forgets','#3563f0'],eyes:['Eyes','Says done too soon','#ffc91f'],body:['Body','I don’t trust it','#ee3e38'],arms:['Arms','I do all the work','#ffffff'],legs:['Legs','Stops when I leave','#98a4b8']};
 const EV={file:'Rebuilt from what they published',words:'Rebuilt from what they described',capt:'Rebuilt from a captured prompt, not confirmed by the maker'};
 const KEYS=Object.keys(SLOT),KIT={};
 KEYS.forEach(s=>{KIT[s]=D.filter(d=>d.slot===s).map(d=>d.id);KIT[s].forEach((id,i)=>D.find(d=>d.id===id).no=s[0].toUpperCase()+(i+1))});
-const ORDER='jovovich andreessen tan karpathy grokbot eliason isenberg vo wilkinson openclaw claudecode finn muse armstrong levels karpathywiki codex berman cherny huntley lutke pocock guardian steinberger calacanis hermes cursor willison carson hashimoto manus osmani vincent dots klaassen perplexity'.split(' ');
+const ORDER='jovovich cursor tan karpathy grokbot eliason isenberg vo wilkinson openclaw claudecode finn muse armstrong levels karpathywiki codex berman cherny huntley lutke pocock guardian steinberger calacanis hermes andreessen willison carson hashimoto manus osmani vincent dots klaassen perplexity'.replace('jovovich','t3surface jovovich').replace('vo ','t3bug vo ').replace('finn','t3stop finn').replace('lutke','t3watch lutke').replace('carson','t3docs carson').split(' ');
 D.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 
 // The plastic parts. Each is drawn in its own box so it fits both the frame and the robot.
@@ -244,6 +265,11 @@ hermes:p('M12 40 C-10 34 -16 10 -8 -8 C-2 2 6 6 14 8 L16 30 Z',W)+p('M108 40 C13
 lutke:p('M60 24 V12')+p('M74 4 L88 16')+o(62,-5,16,W)+p('M54 -8 A9 9 0 0 1 62 -14')+face,
 manus:b(24,-14,72,44,W,4)+b(46,-20,28,11,B2,4)+p('M33 1 L37 5 L44 -3 M52 2 H86 M33 13 L37 17 L44 9 M52 14 H76')+face,
 codex:b(3,9,20,12,Y,3)+b(23,6,18,18,Y,3)+b(41,4,18,22,Y,3)+o(70,15,14,Y)+o(70,15,6,W),
+t3docs:p('M60 24 V-2 C48 -14 30 -14 18 -7 V20 C30 13 48 13 60 24 Z',W)+p('M60 24 V-2 C72 -14 90 -14 102 -7 V20 C90 13 72 13 60 24 Z',B2)+p('M28 1 C36 -2 44 0 50 4 M28 10 C36 7 44 9 50 13')+face,
+t3surface:b(1,2,40,25,Y,4)+b(46,5,22,22,Y,3)+b(73,2,14,25,Y,3)+i(21,14.5,5.5)+i(57,16,4.5)+i(80,14.5,3),
+t3stop:b(0,0,112,92,Rd,14)+p('M42 12 H70 L90 32 V60 L70 80 H42 L22 60 V32 Z',W)+b(43,33,26,26,I,3),
+t3bug:b(20,16,20,40,W)+joint(30,16)+p('M30 96 V118')+o(30,78,23,G2)+p('M17 70 L24 74 M43 70 L36 74 M15 80 H22 M45 80 H38 M18 90 L24 85 M42 90 L36 85')+`<ellipse cx="30" cy="80" rx="7" ry="10" fill="${I}"/>`+i(30,68,4.5),
+t3watch:b(26,12,16,34,G)+b(62,12,16,34,G)+b(18,0,68,16,G)+[34,70].map(x=>p(`M${x-10} 49 L${x+10} 55 L${x-10} 61 L${x+10} 67 L${x-10} 73`)+b(x-14,75,28,12,W,5)).join(''),
 cursor:b(6,3,76,26,Y,6)+b(14,-4,18,9,Y,3)+o(50,16,11,W)+o(50,16,5,I)+i(20,14,3),
 finn:b(8,1,30,28,Y,5)+b(50,1,30,28,Y,5)+p('M20 10 L24 7 V22 M60 10 C61 5 70 5 70 11 C70 15 61 18 60 22 H71'),
 osmani:p('M76 12 L92 4 M76 16 L93 20')+b(2,5,80,19,Y,6)+p('M18 15 Q24 20 30 15 M54 15 Q60 20 66 15'),
@@ -280,19 +306,25 @@ const run=(x,w1,w2)=>`<path d="${x}" fill="none" stroke="${I}" stroke-width="${w
 const g=out?`M12 92 H${120-hw-4} M228 92 H${120+hw+4} M120 12 V${92-hh-4} M120 172 V${92+hh+4}`:'M12 92 H228 M120 12 V172';
 const shape=d.slot==='arms'?PART[d.id]+mirror(140,PART[d.id]):PART[d.id];
 return `<svg class="sprue" viewBox="0 0 240 184" aria-hidden="true">${run(g,9,4)}<rect x="12" y="12" width="216" height="160" rx="12" fill="none" stroke="${I}" stroke-width="13"/><rect x="12" y="12" width="216" height="160" rx="12" fill="none" stroke="${f}" stroke-width="8"/><g transform="translate(120 92) scale(${k}) translate(${-cx} ${-cy})" ${out?'opacity=".13"':''}>${shape}</g>${b(22,4,34,20,f,4)}<text x="39" y="19" text-anchor="middle" font-family="Dela Gothic One,sans-serif" font-size="12" fill="${d.slot==='head'?W:I}">${d.no}</text></svg>`}
-function robot(pop){const at={arms:[34,138],legs:[98,234],body:[94,134],head:[90,34],eyes:[106,72]};
+function robot(pop,kit=mine){const at={arms:[34,138],legs:[98,234],body:[94,134],head:[90,34],eyes:[106,72]};
 const ghost={head:'<rect x="8" y="22" width="104" height="66" rx="14"/>',eyes:'<rect x="0" y="0" width="88" height="30" rx="8"/>',body:'<rect width="112" height="92" rx="14"/>',arms:'<rect x="16" y="6" width="28" height="106" rx="12"/>',legs:'<path d="M18 0 H86 V84 H60 V22 H44 V84 H18 Z"/>'};
-const draw=s=>{const id=mine[s],inner=id?PART[id]:`<g fill="#ffffff14" stroke="#fff" stroke-width="2" stroke-dasharray="6 6">${ghost[s]}</g>`,[x,y]=at[s];
+const draw=(s,n)=>{const id=kit[s],inner=id?PART[id]:`<g fill="#ffffff14" stroke="#fff" stroke-width="2" stroke-dasharray="6 6">${ghost[s]}</g>`,[x,y]=at[s];
 const one=`<g transform="translate(${x} ${y})">${inner}</g>`;
-return `<g class="${id&&pop===s?'snap':''}">${s==='arms'?one+mirror(300,one):one}</g>`};
-const names=KEYS.filter(s=>mine[s]).map(s=>`${SLOT[s][0].toLowerCase()} from ${by(mine[s]).who}`).join(', ');
+return `<g class="p${id&&pop===s?' snap':''}" style="--n:${KEYS.indexOf(s)}">${s==='arms'?one+mirror(300,one):one}</g>`};
+const names=KEYS.filter(s=>kit[s]).map(s=>`${SLOT[s][0].toLowerCase()} from ${by(kit[s]).who}`).join(', ');
 return `<svg class="bot" viewBox="0 0 300 330" role="img" aria-label="Robot with ${names||'no parts yet'}">${b(76,148,24,12,G,2)}${b(200,148,24,12,G,2)}${b(137,118,26,20,G,3)}${b(137,222,26,16,G,3)}${['arms','legs','body','head','eyes'].map(draw).join('')}</svg>`}
 
 const $=x=>document.getElementById(x),by=id=>D.find(d=>d.id===id);
 const store={get(k,z){try{return JSON.parse(localStorage.getItem(k))||z}catch{return z}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const EXAMPLE={head:'eliason',eyes:'codex',body:'tan',arms:'karpathy',legs:'grokbot'};
+const EXAMPLE={head:'manus',eyes:'codex',body:'tan',arms:'karpathy',legs:'grokbot'};
 let mine=store.get('sta-kit2',null),example=!mine,slot='',cur=by(location.hash.slice(1))?location.hash.slice(1):'',shown=0,tool=store.get('sta-tool','claude'),open=store.get('sta-open',0);
 mine=mine||{...EXAMPLE};KEYS.forEach(s=>{if(!KIT[s].includes(mine[s]))delete mine[s]});
+// Only real products get a logo. People, and T3 Code by its own brand policy, go by name.
+const MAKER={claudecode:'claudecode',cherny:'claudecode',codex:'codex',guardian:'codex',cursor:'cursor',grokbot:'grok',perplexity:'perplexity',muse:'meta',manus:'manus',openclaw:'openclaw',dots:'openai'};
+const MNAME={claudecode:'Claude Code',codex:'Codex',cursor:'Cursor',grok:'Grok',openai:'OpenAI',meta:'Meta',manus:'Manus',openclaw:'OpenClaw',perplexity:'Perplexity',t3:'T3 Code'};
+D.forEach(d=>d.m=MAKER[d.id]||(d.who==='T3 Code'?'t3':''));
+const mark=m=>m&&m!=='t3'?`<i class="logo l-${m}" role="img" aria-label="${MNAME[m]} logo"></i>`:'';
+let maker='';
 const has=id=>mine[by(id).slot]===id,picked=()=>KEYS.filter(s=>mine[s]).map(s=>mine[s]);
 const esc=s=>s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 
@@ -336,20 +368,29 @@ return[...PRACTICE.map(([n,t])=>[tool==='codex'?n.replace('.claude/','.agents/')
 function save(ids,el,prac){const a=document.createElement('a');a.href=URL.createObjectURL(zip(prac?practice(ids[0]):bundle(ids)));a.download=prac?'practice-'+by(ids[0]).skill+'.zip':ids.length>1?'my-agent.zip':by(ids[0]).skill+'.zip';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);el.textContent=prac?'Downloading. Open the folder and follow README.md.':'Downloading. Unzip it inside your project and read STEAL-THIS-AGENT.txt.'}
 
 const dot=s=>`<span class="dot" style="background:${SLOT[s][2]}"></span>`;
-$('tabs').innerHTML=[['','All',D.length],...KEYS.map(s=>[s,SLOT[s][1],KIT[s].length])].map(([k,n,c])=>`<button class="tab" type="button" data-slot="${k}">${k?dot(k):''}<span>${n} <i>${c}</i></span></button>`).join('');
+$('tabs').innerHTML=[['','All'],...KEYS.map(s=>[s,SLOT[s][1]])].map(([k,n])=>`<button class="tab" type="button" data-slot="${k}">${k?dot(k):''}${n}</button>`).join('');
+$('makers').innerHTML=Object.entries(MNAME).map(([m,n])=>`<button class="maker" type="button" data-maker="${m}" title="${n}" aria-label="Only ${n}">${m==='t3'?n:`<i class="logo l-${m}"></i>`}</button>`).join('');
+$('from').innerHTML=Object.entries(MNAME).map(([m,n])=>`<span>${m==='t3'?'':`<i class="logo l-${m}"></i>`}${n}</span>`).join('')+`<p class="fine">${D.length} parts, also from people like Pieter Levels, Claire Vo and Milla Jovovich. Not affiliated with any of them.</p>`;
+const SHORT={manus:'Manus',codex:'Codex',tan:'Garry Tan',karpathy:'Karpathy',grokbot:'Grok Bot'};
+$('show').innerHTML=robot('',EXAMPLE)+KEYS.map((s,n)=>`<span class="tag ${s}" style="--n:${n}">${dot(s)}${mark(by(EXAMPLE[s]).m)}${SHORT[EXAMPLE[s]]}</span>`).join('');
 function drawBench(pop){const n=picked().length;$('bot').innerHTML=robot(pop);
-$('slots').innerHTML=KEYS.map(s=>{const d=mine[s]&&by(mine[s]);return `<li>${dot(s)}<span><b>${d?d.who:SLOT[s][0]+' missing'}</b><span>${d?d.skill:SLOT[s][1]}</span></span>${d?`<button class="x" type="button" data-take="${d.id}" aria-label="Remove ${SLOT[s][0].toLowerCase()} from ${d.who}">Remove</button>`:`<button class="x" type="button" data-slot="${s}">Choose</button>`}</li>`}).join('');
+$('slots').innerHTML=KEYS.map(s=>{const d=mine[s]&&by(mine[s]);return `<li>${dot(s)}${d?`<b>${mark(d.m)}${d.who}</b>`:`<span class="empty">${SLOT[s][1]}</span>`}${d?`<button class="x" type="button" data-take="${d.id}" aria-label="Remove ${SLOT[s][0].toLowerCase()} from ${d.who}">Remove</button>`:`<button class="x" type="button" data-slot="${s}">Choose</button>`}</li>`}).join('');
 document.querySelectorAll('[data-tool]').forEach(t=>t.setAttribute('aria-pressed',t.dataset.tool===tool));
-$('copyAll').textContent=n?`Copy ${n} part${n>1?'s':''}`:'Copy parts';$('copyAll').disabled=$('zipAll').disabled=!n;$('clear').textContent=example?'This is an example. Start empty':'Remove all';$('clear').hidden=!n;$('barText').textContent=`${n} of 5 parts`}
+$('copyAll').textContent=n?`Copy ${n} part${n>1?'s':''}`:'Copy parts';$('copyAll').disabled=$('zipAll').disabled=!n;$('clear').textContent=example?'Start empty':'Remove all';$('clear').hidden=!n;$('barText').textContent=`${n} of 5 parts`}
 function sheet(d){const f=d.files[shown]||d.files[0],S=SLOT[d.slot][0].toLowerCase(),list=d.files.map((x,n)=>`<button type="button" data-file="${n}" aria-pressed="${x===f}">${x[0]==='RULES.md'?RULES():x[0]}</button>`).join('');
-return `<section class="file" aria-label="${d.who}, sheet"><div><p>${d.who}. ${d.by}</p><h2>${d.what}</h2><h3>What we found inside</h3><ul>${d.found.map(h=>`<li>${h}</li>`).join('')}</ul><h3>The catch</h3><p>${d.catch}</p><h3>What we changed</h3><p>${d.ours}</p><h3>Where it comes from</h3><p class="src">${EV[d.ev]}, ${d.date}. ${d.src.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(', ')}.</p>${d.orig?`<h3>Want the original?</h3><p class="src"><code>${esc(d.orig)}</code></p>`:''}</div><div><div class="code"><header>${list}<button class="cp" type="button" data-copyfile="${d.id}">Copy file</button></header><pre tabindex="0">${esc(text(d,f))}</pre></div><p class="path">${f[0]==='RULES.md'?'Add it at the end of ':''}${where(d,f[0])}</p>${off(d)?'<p class="path">This one only works in Claude Code.</p>':''}<div class="try"><h3>Try it</h3><p>${esc(tryIt(d))}</p><p>You should see: ${esc(d.see)}</p><button class="x" type="button" data-copytry="${d.id}">Copy the test</button>${d.id==='cherny'?'':`<button class="x" type="button" data-practice="${d.id}">Download a practice project with this part</button>`}</div><div class="acts"><button class="btn" type="button" data-pack="${d.id}">Copy for ${NAME()}</button><button class="btn alt" type="button" data-zip="${d.id}">Download .zip</button><button class="btn alt" type="button" data-take="${d.id}">${has(d.id)?'Put it back':'Take the '+S}</button><button class="x" type="button" data-open="${d.id}">Close</button></div><p class="msg" id="fileMsg" role="status"></p></div></section>`}
-function draw(){const q=$('q').value.trim().toLowerCase(),k=$('kind').value,pr=$('proof').value;
-const list=D.filter(d=>(!slot||d.slot===slot)&&(!k||d.k===k)&&(!pr||d.ev===pr)&&(!q||JSON.stringify([d.who,d.by,d.what,d.found,d.skill,d.try_,SLOT[d.slot],d.files]).toLowerCase().includes(q)));
-$('grid').innerHTML=list.map(d=>`<article class="item${d.id===cur?' on':''}" data-id="${d.id}"><button class="open" type="button" data-open="${d.id}" aria-expanded="${d.id===cur}">${sprue(d,has(d.id))}<span class="who">${d.who}</span><span class="what">${d.what}</span></button><div class="row"><button class="take" type="button" data-take="${d.id}" aria-pressed="${has(d.id)}" aria-label="${has(d.id)?'Put back':'Take'} ${SLOT[d.slot][0].toLowerCase()} from ${d.who}">${has(d.id)?'Put back':'Take '+SLOT[d.slot][0].toLowerCase()}</button><button class="x" type="button" data-open="${d.id}" aria-label="${d.id===cur?'Close':'See'} the file from ${d.who}">${d.id===cur?'Close':'See the file'}</button></div></article>${d.id===cur?sheet(d):''}`).join('')||'<p class="none">No part matches. Try a problem, a tool or a name.</p>';
-document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',t.dataset.slot===slot));}
+return `<section class="file" aria-label="${d.who}, sheet"><div><p class="kicker">${mark(d.m)}${d.who}</p><h2>${d.what}</h2><div class="acts"><button class="btn" type="button" data-pack="${d.id}">Copy for ${NAME()}</button><button class="btn alt" type="button" data-take="${d.id}">${has(d.id)?'Put it back':'Take the '+S}</button></div><p class="msg" id="fileMsg" role="status"></p><div class="try"><h3>Try it</h3><p>${esc(tryIt(d))}</p><p>You should see: ${esc(d.see)}</p><button class="x" type="button" data-copytry="${d.id}">Copy</button>${d.id==='cherny'||d.id==='t3watch'?'':`<button class="x" type="button" data-practice="${d.id}">Get a practice project</button>`}</div><details><summary>What we found inside</summary><p class="src" style="margin-top:8px">${d.by}.</p><ul>${d.found.map(h=>`<li>${h}</li>`).join('')}</ul><h3>The catch</h3><p>${d.catch}</p><h3>What we changed</h3><p>${d.ours}</p>${d.orig?`<h3>Want the original?</h3><p class="src"><code>${esc(d.orig)}</code></p>`:''}</details><p class="src" style="margin-top:14px">${EV[d.ev]}, ${d.date}. ${d.src.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(', ')}.</p></div><div><div class="code"><header>${list}<button class="cp" type="button" data-copyfile="${d.id}">Copy file</button></header><pre tabindex="0">${esc(text(d,f))}</pre></div><p class="path">${f[0]==='RULES.md'?'Add it at the end of ':''}${where(d,f[0])}</p>${off(d)?'<p class="path">This one only works in Claude Code.</p>':''}<div class="acts"><button class="x" type="button" data-zip="${d.id}">Download .zip</button><button class="x" type="button" data-open="${d.id}">Close</button></div></div></section>`}
+function draw(){const q=$('q').value.trim().toLowerCase();
+const list=D.filter(d=>(!slot||d.slot===slot)&&(!maker||d.m===maker)&&(!q||JSON.stringify([d.who,d.by,d.what,d.found,d.skill,d.try_,SLOT[d.slot],d.files]).toLowerCase().includes(q)));
+$('grid').innerHTML=list.map(d=>`<article class="item${d.id===cur?' on':''}" data-id="${d.id}"><button class="open" type="button" data-open="${d.id}" aria-expanded="${d.id===cur}">${sprue(d,has(d.id))}<span class="who">${mark(d.m)}${d.who}</span><span class="what">${d.what}</span></button><div class="row"><button class="take" type="button" data-take="${d.id}" aria-pressed="${has(d.id)}" aria-label="${has(d.id)?'Put back':'Take'} ${SLOT[d.slot][0].toLowerCase()} from ${d.who}">${has(d.id)?'Put back':'Take '+SLOT[d.slot][0].toLowerCase()}</button><button class="x" type="button" data-open="${d.id}" aria-label="${d.id===cur?'Close':'See'} the file from ${d.who}">${d.id===cur?'Close':'Look inside'}</button></div></article>${d.id===cur?sheet(d):''}`).join('')||'<p class="none">No part matches. Try a problem, a tool or a name.</p>';
+document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',t.dataset.slot===slot));
+document.querySelectorAll('.maker').forEach(t=>t.setAttribute('aria-pressed',t.dataset.maker===maker));
+const all=maker&&KEYS.map(s=>D.find(d=>d.m===maker&&d.slot===s)).filter(Boolean);$('whole').hidden=!all||all.length<5;
+$('whole').innerHTML=$('whole').hidden?'':`<b>${MNAME[maker]} has a part for every problem.</b><button class="take" type="button" data-whole="${maker}">Take all 5</button>`}
 const go=el=>el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const s=t.dataset;
 if('slot'in s){slot=s.slot;draw();if(t.closest('.bench'))go($('tabs'))}
+else if(s.maker){maker=maker===s.maker?'':s.maker;slot='';draw();document.querySelector(`[data-maker="${s.maker}"]`).focus({preventScroll:true})}
+else if(s.whole){KEYS.forEach(x=>mine[x]=D.find(d=>d.m===s.whole&&d.slot===x).id);example=false;store.set('sta-kit2',mine);drawBench();draw();$('benchMsg').textContent=`All 5 parts from ${MNAME[s.whole]} are in.`}
 else if(s.tool){tool=s.tool;store.set('sta-tool',tool);drawBench();draw()}
 else if(s.open){cur=cur===s.open?'':s.open;shown=0;try{history.replaceState(null,'',cur?'#'+cur:location.pathname)}catch{}draw();document.querySelector(`.open[data-open="${s.open}"]`)?.focus({preventScroll:true});if(cur)document.querySelector('.file').scrollIntoView({block:'nearest'})}
 else if(s.file){shown=+s.file;draw();document.querySelector(`[data-file="${shown}"]`).focus({preventScroll:true})}
@@ -363,7 +404,7 @@ else if(t.id==='copyAll')copy(pack(picked()),$('benchMsg'),okAll());
 else if(t.id==='zipAll')save(picked(),$('benchMsg'));
 else if(t.id==='clear'){mine={};example=false;store.set('sta-kit2',mine);$('benchMsg').textContent='The mat is clear. Take a part to start.';drawBench();draw()}
 else if(t.id==='toBench')go($('bench'))});
-['q','kind','proof'].forEach(x=>$(x).addEventListener('input',draw));
+$('q').addEventListener('input',draw);
 const postLink=v=>v.trim().match(/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/(\w{1,15})\/status\/(\d+)/i);
 const NOLINK='That is not a link to an X post. Open the post, copy its link and paste it here.';
 $('sub').addEventListener('submit',e=>{e.preventDefault();const m=postLink($('link').value);
@@ -372,11 +413,10 @@ window.open('https://x.com/intent/post?text='+encodeURIComponent(`@@@X@@ take th
 $('link').value='';$('subMsg').textContent='We opened the post on X. It reaches us when you send it.'});
 
 // The gate runs on trust: X does not tell a page who follows whom.
-function setLock(on){$('app').classList.toggle('locked',on);$('grid').inert=on}
-$('gateForm').addEventListener('submit',e=>{e.preventDefault();const m=postLink($('gateLink').value),ok=m&&['@@X@@','i'].includes(m[1].toLowerCase());
-$('gateMsg').textContent=!m?NOLINK:ok?'Got it. One step left.':'That post is from @'+m[1]+'. Paste one from @@@X@@.';$('step2').inert=!ok;if(ok)$('follow').focus({preventScroll:true})});
-$('unlock').addEventListener('click',()=>{store.set('sta-open',1);setLock(false);cur=by(location.hash.slice(1))?location.hash.slice(1):'';draw();
-$('openMsg').hidden=false;$('openMsg').textContent='The kit is open. Thanks for the follow.';document.querySelector('.tab').focus({preventScroll:true})});
+function setLock(on){$('land').hidden=!on;$('app').hidden=on;scrollTo(0,0)}
+$('gateForm').addEventListener('submit',e=>{e.preventDefault();const m=postLink($('gateLink').value),ok=!!m&&['@@X@@','i'].includes(m[1].toLowerCase());
+$('gateMsg').textContent=!m?NOLINK:ok?'':'That post is from @'+m[1]+'. Paste one from @@@X@@.';$('step1').hidden=ok;$('step2').hidden=!ok;if(ok)$('follow').focus({preventScroll:true})});
+$('unlock').addEventListener('click',()=>{store.set('sta-open',1);setLock(false);cur=by(location.hash.slice(1))?location.hash.slice(1):'';draw();$('benchMsg').textContent='It’s open. Thanks for the follow.';document.querySelector('.tab').focus({preventScroll:true})});
 // On small screens the bar shows up while the robot is out of view.
 new IntersectionObserver(([e])=>$('bar').classList.toggle('off',e.isIntersecting)).observe($('bench'));
 if(!open)cur='';setLock(!open);drawBench();draw();

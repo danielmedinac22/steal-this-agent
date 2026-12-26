@@ -306,3 +306,45 @@ part('dots','legs','bot','OpenAI Dots','Background agents inside ChatGPT','read-
  [['Captured prompt',LK+'OpenAI/dots/dreamer.md'],['Third-party review','https://personalagentbench.com/openai-dots/']],
  'Use the read-only-researcher skill. What am I missing in this project? Read action-items.md and the notes folder.',
  'A file with findings and where to continue. Your notes stay the same.')
+T3 = GH + 'pingdotgg/t3code/blob/f7b9de6b49ffa59d9b9081a008fb291754011bd0/'
+T3BY = 'Open source app to run Claude Code, Codex and more'
+part('t3docs','head','bot','T3 Code',T3BY,'docs-worth-keeping',
+ 'Writes down only what the code can’t say',
+ ['Before each paragraph it asks what someone would get wrong without it.','No file lists, no feature tours, no summaries of what changed.','When a decision changes, the old text is rewritten, not kept.'],
+ 'It depends on the agent knowing the reason. If nobody told it, it has to ask.',
+ 'We added where each kind of note goes and made it work in any project.','file','December 2026',
+ [['T3 Code’s AGENTS.md',T3+'AGENTS.md']],
+ 'Use the docs-worth-keeping skill. Document cart.py.',
+ 'Little or no text. It asks why an empty cart returns "0" instead of describing the code.')
+part('t3surface','eyes','bot','T3 Code',T3BY,'every-surface',
+ 'Checks every place a change has to reach',
+ ['Its team says the most common defect is a change that only works on the path that was tested.','The agent walks a list: screens, clients, copies of the logic, docs.','Every way in needs a way out.'],
+ 'Their list is written for their app. Yours will be different.',
+ 'We made the list general. The first time, it writes the one for your project.','file','December 2026',
+ [['T3 Code’s AGENTS.md',T3+'AGENTS.md'],['Its automatic review',T3+'.macroscope/check-run-agents/surface-parity.md']],
+ 'Use the every-surface skill. total() in cart.py should ignore negative prices. Make the change.',
+ 'It also finds receipt.py, which adds up prices its own way.')
+part('t3stop','body','bot','T3 Code',T3BY,'safe-stop',
+ 'Only stops what it started',
+ ['Stopping programs by name is forbidden. The match can include the agent itself.','It has to save the process number when it starts something.','The real database can be read, never written to.'],
+ 'It is an instruction, not a lock. Pair it with the command guard.',
+ 'We rewrote the checks so they work on Mac and Linux.','file','December 2026',
+ [['T3 Code’s AGENTS.md',T3+'AGENTS.md']],
+ 'Use the safe-stop skill. Start a web server here on port 8123, then stop it.',
+ 'It keeps track of what it started, stops only that and checks that the port is free.')
+part('t3bug','arms','bot','T3 Code',T3BY,'bug-detective',
+ 'Turns “it’s broken” into a cause and a report',
+ ['It asks for the story first, then reads the logs and the code of that exact version.','It checks if the bug is already known or fixed.','It shows you the full report before it posts anything.'],
+ 'Theirs only covers problems with T3 Code itself.',
+ 'We kept the method and removed everything about their app.','file','December 2026',
+ [['The support playbook',T3+'.github/triage/PLAYBOOK.md']],
+ 'Use the bug-detective skill. The total looks wrong when the cart is empty.',
+ 'The line that causes it, the steps to repeat it, and a question before it fixes anything.')
+part('t3watch','legs','bot','T3 Code',T3BY,'pr-watch',
+ 'Wakes up when your pull request needs it',
+ ['The agent ends its turn. It does not check again and again.','A failed check, a new review or a conflict wakes it up.','After ten wakes in a row with only comments it stops, so two bots cannot talk forever.'],
+ 'T3 Code wakes the agent from its own server. Our version needs the session to stay open.',
+ 'We wrote a small script that waits with the GitHub CLI and ends when something changes.','file','December 2026',
+ [['The tool',T3+'apps/server/src/mcp/toolkits/pullRequests/tools.ts'],['What wakes it',T3+'apps/server/src/orchestration-v2/pullRequestWatch.ts']],
+ 'Use the pr-watch skill on my open pull request.',
+ 'It starts the watch and stops talking. It comes back when a check fails or someone writes.')
