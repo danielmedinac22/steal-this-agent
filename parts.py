@@ -42,6 +42,14 @@ part('klaassen','head','person','Kieran Klaassen and Dan Shipper','Every, the AI
  [['ce-compound, the original skill',GH+'EveryInc/compound-engineering-plugin/blob/8193a109209056acf3fb2c678fb7da4688f11558/skills/ce-compound/SKILL.md']],
  'Use the lesson-to-check skill. total() in cart.py returns text when the cart is empty, and that broke checkout. Fix it, confirm the fix, and make sure it does not come back.',
  'A test that fails on the old code and passes on the new one, plus why it chose a test.','/plugin marketplace add EveryInc/compound-engineering-plugin')
+part('alma','head','bot','Alma','Open agent app by yetone','past-mistakes',
+ 'Reads its old bugs before it touches the code',
+ ['The Alma repo keeps 640 reports of past bugs, each with the cause and the lesson.','CLAUDE.md tells the agent to search them before it fixes a bug or builds a feature.','A job starts after every release and drafts new reports from its fixes.'],
+ 'The index in that folder links only 26 of the 640 reports, so an agent that trusts the index misses the rest.',
+ 'We dropped the index. Every note uses the same few lines, so one search covers them all. Each one also says what is still open.','file','December 2026',
+ [['The rule in CLAUDE.md',GH+'yetone/alma/blob/db09ceb846fd0d43b9c68515f74b66707d567e6b/CLAUDE.md'],['The reports',GH+'yetone/alma/tree/db09ceb846fd0d43b9c68515f74b66707d567e6b/postmortem'],['The post','https://x.com/yetone/status/2136138336209432857']],
+ 'Use the past-mistakes skill. Checkout crashes when the cart is empty. Fix it.',
+ 'It finds a note from December 3 that already names the line to fix. After the fix it writes down what it learned.')
 part('claudecode','head','bot','Claude Code','Anthropic’s coding agent','memory-index',
  'A one-page index, with one fact per file',
  ['Only the first 200 lines or 25 KB of the index load in each session.','Each line in the index points to a file with one fact.','Memory is treated as a hint and checked against the code.'],

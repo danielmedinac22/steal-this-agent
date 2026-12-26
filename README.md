@@ -2,7 +2,7 @@
 
 Fix your agent with parts from famous ones.
 
-41 parts from Karpathy, Garry Tan, Claire Vo, Cursor, Grok Bot, T3 Code and more. Each one is a small file for Claude Code or Codex.
+42 parts from Karpathy, Garry Tan, Claire Vo, Cursor, Grok Bot, T3 Code and more. Each one is a small file for Claude Code or Codex.
 
 **[Open the kit](https://steal-this-agent.vercel.app)**
 
@@ -46,6 +46,7 @@ The last column says how we know:
 | [`llm-wiki`](skills/llm-wiki) | Andrej Karpathy | Every source you read becomes a linked page | [published](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) |
 | [`keep-every-word`](skills/keep-every-word) | Milla Jovovich | Saves the whole chat before it gets summarized | [published](https://github.com/MemPalace/mempalace) |
 | [`lesson-to-check`](skills/lesson-to-check) | Kieran Klaassen and Dan Shipper | A solved bug turns into a test | [published](https://github.com/EveryInc/compound-engineering-plugin/blob/8193a109209056acf3fb2c678fb7da4688f11558/skills/ce-compound/SKILL.md) |
+| [`past-mistakes`](skills/past-mistakes) | Alma | Reads its old bugs before it touches the code | [published](https://github.com/yetone/alma/blob/db09ceb846fd0d43b9c68515f74b66707d567e6b/CLAUDE.md) |
 | [`memory-index`](skills/memory-index) | Claude Code | A one-page index, with one fact per file | [captured](https://code.claude.com/docs/en/memory) |
 | [`skill-patcher`](skills/skill-patcher) | Hermes Agent | Edits its own skills when you correct it | [published](https://github.com/NousResearch/hermes-agent/blob/6a133942eef9ec1ea3e2ceeef19dc043e1083326/agent/background_review.py) |
 | [`search-before-answer`](skills/search-before-answer) | Tobi Lütke | Finds your note, then reads all of it | [published](https://github.com/tobi/qmd/blob/efce8a2f0e4a4e0a7de00757e1dd4c786691d779/skills/qmd/SKILL.md) |
@@ -108,7 +109,7 @@ Every file is our own version, in our own words. The kit shows what we found in 
 
 ## Tested
 
-We ran the test for each part once in Claude Code, in a clean project, and fixed the ones that failed. The exception is `pr-watch`: we tested its script with simulated pull requests and one real one. In Codex we only ran `proof-audit` from start to finish. The other parts use the same files there, so tell us if one breaks.
+We ran the test for each part once in Claude Code, in a clean project, and fixed the ones that failed. The exception is `pr-watch`: we tested its script with simulated pull requests and one real one. In Codex we only ran `proof-audit` and `past-mistakes` from start to finish. The other parts use the same files there, so tell us if one breaks.
 
 ## Add a part
 

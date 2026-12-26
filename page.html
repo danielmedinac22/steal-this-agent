@@ -240,7 +240,7 @@ const SLOT={head:['Head','It forgets','#3563f0'],eyes:['Eyes','Says done too soo
 const EV={file:'Rebuilt from what they published',words:'Rebuilt from what they described',capt:'Rebuilt from a captured prompt, not confirmed by the maker'};
 const KEYS=Object.keys(SLOT),KIT={};
 KEYS.forEach(s=>{KIT[s]=D.filter(d=>d.slot===s).map(d=>d.id);KIT[s].forEach((id,i)=>D.find(d=>d.id===id).no=s[0].toUpperCase()+(i+1))});
-const ORDER='jovovich cursor tan karpathy grokbot eliason isenberg vo wilkinson openclaw claudecode finn muse armstrong levels karpathywiki codex berman cherny huntley lutke pocock guardian steinberger calacanis hermes andreessen willison carson hashimoto manus osmani vincent dots klaassen perplexity'.replace('jovovich','t3surface jovovich').replace('vo ','t3bug vo ').replace('finn','t3stop finn').replace('lutke','t3watch lutke').replace('carson','t3docs carson').split(' ');
+const ORDER='jovovich cursor tan karpathy grokbot eliason isenberg vo wilkinson openclaw claudecode finn muse armstrong levels karpathywiki codex berman cherny huntley lutke pocock guardian steinberger calacanis hermes andreessen willison carson hashimoto manus osmani vincent dots klaassen perplexity'.replace('jovovich','t3surface jovovich').replace('cursor','cursor alma').replace('vo ','t3bug vo ').replace('finn','t3stop finn').replace('lutke','t3watch lutke').replace('carson','t3docs carson').split(' ');
 D.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 
 // The plastic parts. Each is drawn in its own box so it fits both the frame and the robot.
@@ -260,6 +260,7 @@ eliason:b(40,-19,40,13,'none',4,'stroke-dasharray="5 5"')+b(29,-6,62,14,B2,4)+b(
 karpathywiki:o(6,54,9,B2)+o(114,54,9,B2)+p('M22 24 C22 -14 98 -14 98 24 Z',B2)+p('M42 14 L60 3 L79 14 Z')+o(42,14,5,W)+o(60,3,5,W)+o(79,14,5,W)+face,
 jovovich:p('M37 -13 H83')+reel(37,4)+reel(83,4)+face,
 klaassen:b(28,-16,64,44,B2,6)+p('M45 4 L56 14 L76 -6')+face,
+alma:b(24,-18,72,40,W,4)+b(17,-6,86,34,B2,5)+`<g transform="rotate(-14 60 10)">${b(38,2,44,15,Y,7)}${b(52,2,16,15,W,0)}</g>`+i(57,9,1.8)+i(63,8,1.8)+face,
 claudecode:b(20,2,24,30,W,3)+b(48,-14,24,46,B2,3)+b(76,2,24,30,W,3)+p('M26 10 H38 M54 -6 H66 M54 2 H66 M82 10 H94')+face,
 hermes:p('M12 40 C-10 34 -16 10 -8 -8 C-2 2 6 6 14 8 L16 30 Z',W)+p('M108 40 C130 34 136 10 128 -8 C122 2 114 6 106 8 L104 30 Z',W)+p('M-9 8 C-2 16 6 18 14 19 M129 8 C122 16 114 18 106 19')+p('M22 24 C24 -6 96 -6 98 24 Z',B2)+face,
 lutke:p('M60 24 V12')+p('M74 4 L88 16')+o(62,-5,16,W)+p('M54 -8 A9 9 0 0 1 62 -14')+face,
